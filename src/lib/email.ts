@@ -1,0 +1,129 @@
+import type { Payload } from 'payload'
+import { getSettings } from '@/lib/data'
+
+export type EmailDeliveryResult = {
+  delivered: boolean
+  channel: 'smtp' | 'resend' | 'formsubmit' | 'none'
+  recipient: string
+  error?: string
+}
+
+type NotificationPayload = {
+  subject: string
+  text: string
+  replyTo: string
+  senderName: string
+  formFields?: Record<string, string>
+}
+
+export async function resolveNotifyEmail(): Promise<string> {
+  const settings = await getSettings()
+  return (
+    (settings.contact?.email && !settings.contact.isPlaceholder
+      ? settings.contact.email
+      : null) ||
+    process.env.INQUIRY_NOTIFY_EMAIL ||
+    settings.contact?.email ||
+    'kushalprimal@gmail.com'
+  )
+}
+
+/**
+ * Delivers notification emails via SMTP (when configured), Resend, or FormSubmit fallback.
+ * Always falls through to the next channel if the primary channel fails.
+ */
+export async function sendNotificationEmail(
+  payload: Payload,
+  data: NotificationPayload,
+): Promise<EmailDeliveryResult> {
+  const notify = await resolveNotifyEmail()
+  if (!notify) {
+    return { delivered: false, channel: 'none', recipient: '', error: 'No recipient email configured' }
+  }
+
+  let lastError: string | undefined
+
+  if (process.env.SMTP_HOST) {
+    try {
+      await payload.sendEmail({
+        to: notify,
+        replyTo: data.replyTo,
+        subject: data.subject,
+        text: data.text,
+      })
+      payload.logger.info(`Email delivered via SMTP to ${notify}`)
+      return { delivered: true, channel: 'smtp', recipient: notify }
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err)
+      payload.logger.error({ err }, 'SMTP notification email failed; trying fallback channel')
+    }
+  }
+
+  if (process.env.RESEND_API_KEY) {
+    try {
+      const fromAddress =
+        process.env.EMAIL_FROM_ADDRESS && !/@gmail\.com\b/i.test(process.env.EMAIL_FROM_ADDRESS)
+          ? process.env.EMAIL_FROM_ADDRESS
+          : 'The Next Horizon <onboarding@resend.dev>'
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromAddress,
+          to: [notify],
+          reply_to: data.replyTo,
+          subject: data.subject,
+          text: data.text,
+        }),
+        signal: AbortSignal.timeout(10_000),
+      })
+      if (res.ok) {
+        payload.logger.info(`Email delivered via Resend to ${notify}`)
+        return { delivered: true, channel: 'resend', recipient: notify }
+      }
+      const detail = await res.text().catch(() => '')
+      lastError = `Resend returned ${res.status}: ${detail}`
+      payload.logger.error(lastError)
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : String(err)
+      payload.logger.error({ err }, 'Resend notification email failed; trying fallback channel')
+    }
+  }
+
+  try {
+    const origin = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(notify)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Referer: origin,
+        Origin: origin,
+      },
+      body: JSON.stringify({
+        name: data.senderName,
+        email: data.replyTo,
+        ...(data.formFields ?? {}),
+        _subject: data.subject,
+        _replyto: data.replyTo,
+        _template: 'table',
+      }),
+      signal: AbortSignal.timeout(10_000),
+    })
+    if (res.ok) {
+      payload.logger.info(`Email delivered via FormSubmit relay to ${notify}`)
+      return { delivered: true, channel: 'formsubmit', recipient: notify }
+    }
+    const detail = await res.text().catch(() => '')
+    lastError = `FormSubmit relay returned ${res.status}: ${detail}`
+    payload.logger.warn(lastError)
+  } catch (err) {
+    lastError = err instanceof Error ? err.message : String(err)
+    payload.logger.error({ err }, 'FormSubmit relay failed')
+  }
+
+  return { delivered: false, channel: 'none', recipient: notify, error: lastError }
+}

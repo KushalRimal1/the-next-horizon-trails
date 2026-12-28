@@ -1,0 +1,250 @@
+import Link from 'next/link'
+import { TextLogo } from './TextLogo'
+import { FooterNewsletterForm } from './FooterNewsletterForm'
+import { categoryHref, type NavCategory } from './nav'
+import type { Page, SiteSetting } from '@/payload-types'
+
+export function Footer({
+  settings,
+  categories = [],
+}: {
+  settings: SiteSetting
+  categories?: NavCategory[]
+}) {
+  const c = settings.contact
+  const policies = (settings.policyLinks ?? []).filter(
+    (p): p is Page =>
+      typeof p === 'object' &&
+      p !== null &&
+      p._status === 'published' &&
+      !p.archived &&
+      !p.deletedAt,
+  )
+  const name = settings.companyName || 'The Next Horizon Trails'
+  return (
+    <footer className="site-footer">
+      <div className="footer-news-band">
+        <div className="wrap footer-news-grid">
+          <div className="footer-news-brand">
+            <Link className="brand" href="/" aria-label={`${name} – home`}>
+              <TextLogo name={name} sub={settings.logoSubline} logo={settings.logo} />
+            </Link>
+            <div className="footer-news-contact">
+              <p>
+                {name} is a local trekking &amp; travel company in Kathmandu dedicated to safe,
+                memorable Himalayan journeys.
+              </p>
+              <div className="footer-news-links">
+                {c?.whatsapp ? (
+                  <a
+                    href={`https://wa.me/${c.whatsapp.replace(/\D/g, '')}`}
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Z" />
+                    </svg>
+                    <span>+{c.whatsapp.replace(/\D/g, '')}</span>
+                  </a>
+                ) : null}
+                {c?.email ? (
+                  <a href={`mailto:${c.email}`}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-10 6L2 7" />
+                    </svg>
+                    <span>{c.email}</span>
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </div>
+          <div className="footer-news-cta">
+            <h2>Subscribe to our newsletter</h2>
+            <p>Sign up to receive our seasonal trek ideas, route updates, and travel tips.</p>
+            <FooterNewsletterForm />
+          </div>
+        </div>
+        <svg
+          className="footer-news-edge"
+          viewBox="0 0 1440 28"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0,16 L380,26 L760,8 L1120,24 L1440,12 L1440,28 L0,28 Z" />
+        </svg>
+      </div>
+
+      <div className="wrap">
+        <div className="footer-top">
+          <div className="footer-brand">
+            {settings.tagline ? <p>{settings.tagline}</p> : null}
+            {settings.footerText ? <p>{settings.footerText}</p> : null}
+            {settings.registration?.length ? (
+              <div className="footer-registrations" aria-label="Licences and memberships">
+                {settings.registration.map((r, i) => (
+                  <span key={r.id || i} className="footer-reg-pill">
+                    <strong>{r.label}</strong>
+                    {r.detail ? ` · ${r.detail}` : ''}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <div className="footer-columns">
+            <div className="footer-col">
+              <strong>Journeys</strong>
+              {settings.footerJourneyNavigation?.length ? (
+                settings.footerJourneyNavigation.map((link) => (
+                  <Link href={link.href} key={link.id}>
+                    {link.label}
+                  </Link>
+                ))
+              ) : (
+                <>
+                  <Link href="/journeys">All journeys</Link>
+                  <Link href="/nepal-treks">Nepal treks</Link>
+                  <Link href="/tours">Tours</Link>
+                  <Link href="/helicopter-tours">Helicopter tours</Link>
+                  <Link href="/find-a-trip">Find a trip</Link>
+                </>
+              )}
+            </div>
+            {categories.length ? (
+              <div className="footer-col">
+                <strong>Travel styles</strong>
+                {categories
+                  .filter((category) => category.navGroup !== 'trekking')
+                  .slice(0, 5)
+                  .map((category) => (
+                    <Link href={categoryHref(category.slug)} key={category.slug}>
+                      {category.name}
+                    </Link>
+                  ))}
+                <Link href="/journeys">Every way to travel</Link>
+              </div>
+            ) : null}
+            <div className="footer-col">
+              <strong>Explore</strong>
+              {settings.footerNavigation?.length ? (
+                settings.footerNavigation.map((link) => (
+                  <Link href={link.href} key={link.id}>
+                    {link.label}
+                  </Link>
+                ))
+              ) : (
+                <>
+                  <Link href="/about">About us</Link>
+                  <Link href="/travel-guide">Travel guide</Link>
+                  <Link href="/saved">Saved trips</Link>
+                  <Link href="/compare">Compare trips</Link>
+                  <Link href="/contact">Contact</Link>
+                  <Link href="/photo-credits">Photo credits</Link>
+                </>
+              )}
+            </div>
+            <div className="footer-col">
+              <strong>Get in touch</strong>
+              {c?.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : null}
+              {c?.phone ? <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`}>{c.phone}</a> : null}
+              {c?.whatsapp ? (
+                <a href={`https://wa.me/${c.whatsapp.replace(/\D/g, '')}`} rel="noopener">
+                  WhatsApp: +{c.whatsapp.replace(/\D/g, '')}
+                </a>
+              ) : null}
+              {settings.social?.map((s) => (
+                <a key={s.id} href={s.url} rel="noopener me" target="_blank">
+                  {s.platform.charAt(0).toUpperCase() + s.platform.slice(1)}
+                </a>
+              ))}
+              {c?.isPlaceholder ? (
+                <span className="placeholder-tag">Sample contact details</span>
+              ) : null}
+            </div>
+          </div>
+        </div>
+        <div className="footer-accept-bar">
+          <span className="footer-accept-label">We accept</span>
+          <div className="footer-accept-pills" aria-label="Accepted payment methods">
+            <span className="pay-badge" aria-label="Visa">
+              <svg viewBox="0 0 64 22" width="46" height="16" role="img" aria-label="Visa">
+                <text
+                  x="32"
+                  y="16.5"
+                  textAnchor="middle"
+                  fill="#1A1F71"
+                  fontFamily="Inter, Arial, sans-serif"
+                  fontWeight="900"
+                  fontStyle="italic"
+                  fontSize="17"
+                  letterSpacing="-0.5"
+                >
+                  VISA
+                </text>
+              </svg>
+            </span>
+            <span className="pay-badge" aria-label="Mastercard">
+              <svg viewBox="0 0 46 28" width="38" height="22" role="img" aria-label="Mastercard">
+                <circle cx="17" cy="14" r="10.5" fill="#EB001B" />
+                <circle cx="29" cy="14" r="10.5" fill="#F79E1B" />
+                <path
+                  d="M23 5.7a10.5 10.5 0 0 1 0 16.6 10.5 10.5 0 0 1 0-16.6Z"
+                  fill="#FF5F00"
+                />
+              </svg>
+            </span>
+            <span className="pay-badge pay-badge--bank" aria-label="Bank Transfer">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="#0c3540"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polygon points="12 2 2 7 22 7 12 2" />
+                <line x1="6" y1="10" x2="6" y2="17" />
+                <line x1="12" y1="10" x2="12" y2="17" />
+                <line x1="18" y1="10" x2="18" y2="17" />
+                <line x1="2" y1="20" x2="22" y2="20" />
+              </svg>
+              <span>Bank Transfer</span>
+            </span>
+            <span className="pay-badge pay-badge--wise" aria-label="Wise">
+              <svg viewBox="0 0 68 22" width="52" height="16" role="img" aria-label="Wise">
+                <path d="M5 17 9.5 10.5 6.8 6h7.8l-1.5 2.3H10l1.6 2.2L8.4 15.2H14l-.9 1.8H5Z" fill="#163300" />
+                <text
+                  x="40"
+                  y="16.2"
+                  textAnchor="middle"
+                  fill="#163300"
+                  fontFamily="Inter, Arial, sans-serif"
+                  fontWeight="800"
+                  fontSize="14.5"
+                  letterSpacing="-0.3"
+                >
+                  wise
+                </text>
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {name}. All rights reserved.
+          </span>
+          <nav aria-label="Policies">
+            {policies.map((p) => (
+              <Link key={p.id} href={`/policies/${p.slug}`}>
+                {p.title}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  )
+}
