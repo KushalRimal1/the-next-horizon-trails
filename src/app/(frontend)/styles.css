@@ -12092,12 +12092,56 @@ body:has(.tabs--nht) .header {
   white-space: nowrap;
 }
 
-/* ── Mobile Itinerary Day Card Polish (Photo First + Clean Facts Grid) ─ */
+/* ── Itinerary Day Card Polish (Photo First on Mobile + Uniform Facts Grid) ─ */
+.day-facts--bar {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  margin: 14px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  list-style: none !important;
+}
+.day-facts--bar li {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #f2f7fa !important;
+  border: 1px solid #d9e6ec !important;
+  border-radius: 10px !important;
+  padding: 10px 13px !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
+.day-facts--bar li::before,
+.day-facts--bar li::after {
+  display: none !important;
+}
+.day-facts--bar li span {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1698b0;
+}
+.day-facts--bar li strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #102a3c;
+  word-break: break-word;
+}
+
 @media (max-width: 768px) {
   .day-accordion-panel--stacked:not(.is-collapsed) {
     display: flex !important;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     padding: 12px 14px 16px;
   }
   .day-accordion-panel--stacked .day-photo--wide {
@@ -12120,46 +12164,14 @@ body:has(.tabs--nht) .header {
     color: #2b414c;
   }
   .day-facts--bar {
-    display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
   }
   .day-facts--bar li {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 2px !important;
-    background: #f2f7fa;
-    border: 1px solid #dde8ee;
-    border-radius: 8px;
     padding: 9px 11px !important;
-    font-size: 13px !important;
-    line-height: 1.35;
-    margin: 0 !important;
   }
-  .day-facts--bar li::before,
-  .day-facts--bar li::after {
-    display: none !important;
-  }
-  .day-facts--bar li span {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: #1698b0;
-  }
-  .day-facts--bar li strong {
-    font-size: 13px;
-    font-weight: 700;
-    color: #102a3c;
-    word-break: break-word;
-  }
-  /* Let longer text facts like Activity or Scenery span cleanly if first/last odd */
-  .day-facts--bar li:first-child:has(strong) {
+  /* If there is an odd number of facts, make the first item span cleanly across the full row */
+  .day-facts--bar li:first-child:nth-last-child(odd) {
     grid-column: 1 / -1;
   }
 }
