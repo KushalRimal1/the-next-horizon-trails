@@ -54,9 +54,9 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
           },
           {
             title: 'Nabaraj Banjara',
-            subtitle: 'Head of Finance & Guest Relations · Finance Graduate Student',
+            subtitle: 'Co-Founder & Head of Finance · Finance Graduate Student',
             image: '/team/nabaraj-banjara.jpg',
-            text: 'A finance graduate student bringing strong communication skills and sound financial expertise to The Next Horizon. He focuses on fair, transparent pricing, careful trip budgeting, and clear, responsive communication with guests - making sure every traveller receives honest value with no hidden costs from first inquiry to final departure.',
+            text: 'A finance graduate student and Co-Founder bringing strong communication skills and sound financial expertise to The Next Horizon. He focuses on fair, transparent pricing, careful trip budgeting, and clear, responsive communication with guests - making sure every traveller receives honest value with no hidden costs from first inquiry to final departure.',
           },
         ],
       },
