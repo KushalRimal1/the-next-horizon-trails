@@ -12400,7 +12400,7 @@ body:has(.tabs--nht) .header {
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 20px 46px rgba(12, 42, 60, 0.16);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   background: #102a3c;
 }
 .contact-mountain-img {

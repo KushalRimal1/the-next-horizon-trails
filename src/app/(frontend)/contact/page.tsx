@@ -41,14 +41,14 @@ export default async function ContactPage() {
             <div className="contact-mountain-card">
               <Image
                 src="/contact-himalaya.webp"
-                alt="Golden sunrise alpenglow over snow-capped Himalayan peaks with prayer flags in Nepal"
-                width={1000}
-                height={1250}
+                alt="Sunrise over the World Peace Pagoda, Phewa Lake, Machapuchare and the Annapurna range in Pokhara, Nepal"
+                width={1280}
+                height={853}
                 priority
                 className="contact-mountain-img"
               />
               <div className="contact-mountain-overlay">
-                <span className="contact-mountain-kicker">Kathmandu · Nepal</span>
+                <span className="contact-mountain-kicker">Pokhara · Annapurna Range</span>
                 <p>Plan directly with local Himalayan experts who know every trail firsthand.</p>
               </div>
             </div>
