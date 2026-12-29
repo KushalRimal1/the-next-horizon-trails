@@ -17,6 +17,7 @@ import { RichText, lexicalToPlainText } from './RichText'
 import { CompareButton, WishlistButton } from './SaveButtons'
 import { TripCard } from './TripCard'
 import { DIFFICULTY, SEASONS, TRIP_BADGES, labelFor } from '@/lib/constants'
+import { getGroupPriceTiers } from '@/lib/group-pricing'
 import { absoluteUrl, formatAltitude, formatDays, formatPrice, mediaSrc } from '@/lib/format'
 import {
   getRelatedTrips,
@@ -800,48 +801,21 @@ export async function TripDetail(props: Props) {
               </p>
             </div>
 
-            {trip.pricing?.groupPrices?.length ? (
+            {getGroupPriceTiers(price, trip.pricing?.groupPrices).length ? (
               <details className="group-price-details group-price-strip">
                 <summary>
                   <span>Group Size &amp; Price</span>
                   <span className="group-plus-icon" aria-hidden="true" />
                 </summary>
                 <ul>
-                  {trip.pricing.groupPrices.map((g) => (
-                    <li key={g.id}>
-                      <span>
-                        {g.minPeople}–{g.maxPeople} people
-                      </span>
+                  {getGroupPriceTiers(price, trip.pricing?.groupPrices).map((tier) => (
+                    <li key={tier.label}>
+                      <span>{tier.label}</span>
                       <strong>
-                        {formatPrice(g.price, currency)} / {trip.pricing?.basis || 'person'}
+                        ${tier.price.toLocaleString('en-US')} / {trip.pricing?.basis || 'person'}
                       </strong>
                     </li>
                   ))}
-                </ul>
-              </details>
-            ) : price != null ? (
-              <details className="group-price-details group-price-strip">
-                <summary>
-                  <span>Group Size &amp; Price</span>
-                  <span className="group-plus-icon" aria-hidden="true" />
-                </summary>
-                <ul>
-                  <li>
-                    <span>1 person</span>
-                    <strong>{formatPrice(price, currency)} / person</strong>
-                  </li>
-                  <li>
-                    <span>2–4 people</span>
-                    <strong>{formatPrice(Math.round(price * 0.95), currency)} / person</strong>
-                  </li>
-                  <li>
-                    <span>5–9 people</span>
-                    <strong>{formatPrice(Math.round(price * 0.9), currency)} / person</strong>
-                  </li>
-                  <li>
-                    <span>10+ people</span>
-                    <strong>{formatPrice(Math.round(price * 0.85), currency)} / person</strong>
-                  </li>
                 </ul>
               </details>
             ) : null}

@@ -1,7 +1,4 @@
-type GroupTier = {
-  label: string
-  price: number
-}
+import { getGroupPriceTiers, type CmsGroupPrice } from '@/lib/group-pricing'
 
 export function StandardPackagePricing({
   title,
@@ -10,23 +7,10 @@ export function StandardPackagePricing({
 }: {
   title: string
   price?: number | null
-  customTiers?: { label?: string | null; price?: number | null }[] | null
+  customTiers?: CmsGroupPrice[] | null
 }) {
-  if (price == null && !customTiers?.length) return null
-
-  const base = Math.round(price ?? customTiers?.[0]?.price ?? 0)
-  const validCustom = (customTiers ?? []).filter(
-    (t): t is { label: string; price: number } => Boolean(t.label && typeof t.price === 'number'),
-  )
-
-  const tiers: GroupTier[] = validCustom.length
-    ? validCustom.map((t) => ({ label: t.label, price: Math.round(t.price) }))
-    : [
-        { label: '1 Pax', price: Math.round(base * 1.12) },
-        { label: '2 - 6 Pax', price: Math.round(base * 1.06) },
-        { label: '7 - 12 Pax', price: Math.round(base * 1.03) },
-        { label: '13 - 25 Pax', price: base },
-      ]
+  const tiers = getGroupPriceTiers(price, customTiers)
+  if (!tiers.length) return null
 
   const lowest = Math.min(...tiers.map((t) => t.price))
 
@@ -61,7 +45,7 @@ export function StandardPackagePricing({
                 <span className="std-pkg-pax">{tier.label}</span>
                 <span className="std-pkg-dots" aria-hidden="true" />
                 <strong className="std-pkg-price">
-                  US$ {tier.price.toLocaleString('en-US')}
+                  ${tier.price.toLocaleString('en-US')} / person
                 </strong>
               </li>
             ))}
