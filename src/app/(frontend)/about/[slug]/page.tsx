@@ -17,6 +17,10 @@ type Params = { params: Promise<{ slug: string }> }
 function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | null {
   if (slug === 'our-team') {
     const fallback = ABOUT_SUBPAGES['our-team']
+    const advisorSection = fallback.sections[0]
+    const coFoundersFallback = fallback.sections[1]
+    const guidesFallback = fallback.sections[2]
+    const plannersFallback = fallback.sections[3]
     const cmsCoFounders = about.coFounders?.length
       ? about.coFounders.map((c) => {
           const media = typeof c.photo === 'object' && c.photo ? (c.photo as Media) : null
@@ -27,11 +31,11 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
             image: media?.url ? mediaSrc(media.url) : c.photoUrl || undefined,
           }
         })
-      : fallback.sections[0]?.cards
+      : coFoundersFallback?.cards
     const cmsGuides = about.guides?.length
       ? about.guides.map((g, i) => {
           const media = typeof g.photo === 'object' && g.photo ? (g.photo as Media) : null
-          const fallbackImg = fallback.sections[1]?.cards?.[i]?.image
+          const fallbackImg = guidesFallback?.cards?.[i]?.image
           return {
             title: g.title,
             subtitle: g.subtitle || undefined,
@@ -42,14 +46,15 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
       : []
     const plannersBody = about.plannersNote
       ? [about.plannersNote]
-      : fallback.sections[2]?.body
+      : plannersFallback?.body
 
     return {
       ...fallback,
       sections: [
-        { ...fallback.sections[0], cards: cmsCoFounders },
-        ...(cmsGuides.length ? [{ ...fallback.sections[1], cards: cmsGuides }] : []),
-        { ...fallback.sections[2], body: plannersBody },
+        advisorSection,
+        { ...coFoundersFallback, cards: cmsCoFounders },
+        ...(cmsGuides.length ? [{ ...guidesFallback, cards: cmsGuides }] : []),
+        { ...plannersFallback, body: plannersBody },
       ],
     }
   }

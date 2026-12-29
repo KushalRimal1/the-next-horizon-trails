@@ -22,6 +22,19 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
       'Licensed Himalayan trekking guides, altitude-trained expedition leaders, and Kathmandu trip planners who know every pass, teahouse, and weather window firsthand.',
     sections: [
       {
+        heading: 'Senior Advisor & Mentor',
+        body: [
+          'Guided by over two decades of firsthand Himalayan experience, our advisory leadership bridges Nepal’s rich trekking heritage with modern guest hospitality.',
+        ],
+        cards: [
+          {
+            title: 'Bhimsen Prasad Rimal',
+            subtitle: 'Chief Advisor & Senior Himalayan Mentor',
+            text: 'With over 25 years of hands-on experience in Nepal’s tourism industry, Bhimsen Prasad Rimal’s journey reflects the true spirit of the Himalayas. Starting from the ground up as a porter and trekking guide, he built deep firsthand knowledge of the mountains, local communities, and what trekkers truly need on the trail. Today, he is the owner of two renowned lodges in Lukla - The Nest at Lukla and Hotel Ganesh Himal Lukla - bringing decades of authentic Khumbu hospitality, operational wisdom, and unwavering commitment to guest care to The Next Horizon.',
+          },
+        ],
+      },
+      {
         heading: 'Co-Founders',
         body: [
           'The Next Horizon (NHT) was founded by Himalayan trekking leaders and local operations specialists who wanted travellers to experience Nepal with the same care, safety, and honesty they give their own guests.',
