@@ -155,31 +155,58 @@ export default async function AboutSubpageRoute({ params }: Params) {
 
             {section.cards?.length ? (
               <div className="trip-grid">
-                {section.cards.map((card) => (
-                  <div
-                    className={`info-box${card.image ? ' team-member-card' : ''}`}
-                    key={card.title}
-                  >
-                    {card.image ? (
-                      <div className="team-member-photo">
-                        <img
-                          src={card.image}
-                          alt={card.title}
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : null}
-                    <div className={card.image ? 'team-member-body' : undefined}>
-                      {card.subtitle ? (
-                        <span className={card.image ? 'team-role-pill' : 'section-kicker'}>
-                          {card.subtitle}
-                        </span>
+                {section.cards.map((card) =>
+                  card.slug ? (
+                    <Link
+                      href={`/about/our-team/${card.slug}`}
+                      className="info-box team-member-card team-member-card--link"
+                      key={card.title}
+                    >
+                      {card.image ? (
+                        <div className="team-member-photo">
+                          <img
+                            src={card.image}
+                            alt={card.title}
+                            loading="lazy"
+                          />
+                        </div>
                       ) : null}
-                      <h3>{card.title}</h3>
-                      <p>{card.text}</p>
+                      <div className="team-member-body">
+                        {card.subtitle ? (
+                          <span className="team-role-pill">{card.subtitle}</span>
+                        ) : null}
+                        <h3>{card.title}</h3>
+                        <span className="team-profile-cta">
+                          View profile <span aria-hidden="true">→</span>
+                        </span>
+                      </div>
+                    </Link>
+                  ) : (
+                    <div
+                      className={`info-box${card.image ? ' team-member-card' : ''}`}
+                      key={card.title}
+                    >
+                      {card.image ? (
+                        <div className="team-member-photo">
+                          <img
+                            src={card.image}
+                            alt={card.title}
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : null}
+                      <div className={card.image ? 'team-member-body' : undefined}>
+                        {card.subtitle ? (
+                          <span className={card.image ? 'team-role-pill' : 'section-kicker'}>
+                            {card.subtitle}
+                          </span>
+                        ) : null}
+                        <h3>{card.title}</h3>
+                        <p>{card.text}</p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ),
+                )}
               </div>
             ) : null}
           </div>

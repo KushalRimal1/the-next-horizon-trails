@@ -2,7 +2,7 @@ export type AboutSubpageSection = {
   heading: string
   body?: string[]
   bullets?: string[]
-  cards?: { title: string; subtitle?: string; text: string; image?: string }[]
+  cards?: { title: string; subtitle?: string; text: string; image?: string; slug?: string }[]
 }
 
 export type AboutSubpage = {
@@ -25,6 +25,7 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
         heading: 'Founder',
         cards: [
           {
+            slug: 'bhimsen-prasad-rimal',
             title: 'Bhimsen Prasad Rimal',
             subtitle: 'Founder',
             image: '/team/bhimsen-prasad-rimal.jpg',
@@ -34,23 +35,23 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
       },
       {
         heading: 'Co-Founders',
-        body: [
-          'The Next Horizon (NHT) is co-founded and led by a dedicated Nepali team combining Himalayan hospitality, transparent financial stewardship, and modern technology so travellers experience Nepal with care, safety, and honesty.',
-        ],
         cards: [
           {
+            slug: 'kusal-rimal',
             title: 'Kusal Rimal',
             subtitle: 'Co-Founder & Managing Director',
             image: '/team/kusal-rimal.jpg?v=2',
             text: 'Co-founded The Next Horizon with a vision to blend Nepal’s authentic Himalayan hospitality with modern digital planning, clear communication, and transparent travel experiences. He thinks of every journey from a traveller’s perspective - combining technology, thoughtful itinerary design, and local knowledge to make trekking in Nepal effortless, trustworthy, and deeply memorable.',
           },
           {
+            slug: 'aanand-rimal',
             title: 'Aanand Rimal',
             subtitle: 'Co-Founder & Head of Technology',
             image: '/team/aanand-rimal.jpg',
             text: 'Co-Founder leading the technical foundation of The Next Horizon. He builds and maintains the digital platform, streamlining online inquiries, trip discovery, and reliable systems so travellers can explore itineraries and connect with our team seamlessly from anywhere in the world.',
           },
           {
+            slug: 'nabaraj-banjara',
             title: 'Nabaraj Banjara',
             subtitle: 'Co-Founder & Head of Finance',
             image: '/team/nabaraj-banjara.jpg',
