@@ -22,7 +22,7 @@ const DEFAULT_BADGES: TrustBadgeItem[] = [
   },
   {
     name: 'Govt. Ministry of Tourism & Civil Aviation',
-    role: 'Reg. License No. 2489/077',
+    role: 'Registered Tourism Authority',
     abbr: 'MoCTCA',
   },
   {
@@ -39,7 +39,10 @@ export function TrustBadges({
   title?: string | null
   items?: TrustBadgeItem[] | null
 }) {
-  const badges = items && items.length > 0 ? items : DEFAULT_BADGES
+  const badges = (items && items.length > 0 ? items : DEFAULT_BADGES).map((b) => ({
+    ...b,
+    role: /2489\/077/i.test(b.role || '') ? 'Registered Tourism Authority' : b.role,
+  }))
 
   return (
     <div className="trust-badges-bar">
