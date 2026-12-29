@@ -42,21 +42,21 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
         cards: [
           {
             title: 'Kusal Rimal',
-            subtitle: 'Founder & Managing Director · Undergraduate BIT Student',
+            subtitle: 'Founder & Managing Director',
             image: '/team/kusal-rimal.jpg',
-            text: 'An undergraduate BIT (Bachelor in Information Technology) student who founded The Next Horizon with a vision to blend Nepal’s authentic Himalayan hospitality with modern digital planning, clear communication, and transparent travel experiences. He thinks of every journey from a traveller’s perspective - combining technology, thoughtful itinerary design, and local knowledge to make trekking in Nepal effortless, trustworthy, and deeply memorable.',
+            text: 'Founded The Next Horizon with a vision to blend Nepal’s authentic Himalayan hospitality with modern digital planning, clear communication, and transparent travel experiences. He thinks of every journey from a traveller’s perspective - combining technology, thoughtful itinerary design, and local knowledge to make trekking in Nepal effortless, trustworthy, and deeply memorable.',
           },
           {
             title: 'Aanand Rimal',
-            subtitle: 'Co-Founder & Head of Technology · Computer Science Engineer',
+            subtitle: 'Co-Founder & Head of Technology',
             image: '/team/aanand-rimal.jpg',
-            text: 'A computer science engineer and Co-Founder leading the technical foundation of The Next Horizon. He builds and maintains the digital platform, streamlining online inquiries, trip discovery, and reliable systems so travellers can explore itineraries and connect with our team seamlessly from anywhere in the world.',
+            text: 'Co-Founder leading the technical foundation of The Next Horizon. He builds and maintains the digital platform, streamlining online inquiries, trip discovery, and reliable systems so travellers can explore itineraries and connect with our team seamlessly from anywhere in the world.',
           },
           {
             title: 'Nabaraj Banjara',
-            subtitle: 'Co-Founder & Head of Finance · Finance Graduate Student',
+            subtitle: 'Co-Founder & Head of Finance',
             image: '/team/nabaraj-banjara.jpg',
-            text: 'A finance graduate student and Co-Founder bringing strong communication skills and sound financial expertise to The Next Horizon. He focuses on fair, transparent pricing, careful trip budgeting, and clear, responsive communication with guests - making sure every traveller receives honest value with no hidden costs from first inquiry to final departure.',
+            text: 'Co-Founder bringing strong communication skills and sound financial expertise to The Next Horizon. He focuses on fair, transparent pricing, careful trip budgeting, and clear, responsive communication with guests - making sure every traveller receives honest value with no hidden costs from first inquiry to final departure.',
           },
         ],
       },
