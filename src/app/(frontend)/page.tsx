@@ -114,7 +114,7 @@ export default async function HomePage() {
     .filter((trip): trip is TripSummary => Boolean(trip))
 
   const faqs = objs<Faq>(home.faq?.items).length ? objs<Faq>(home.faq?.items) : faqsAll
-  const tiles = destinations.filter((d) => d.showOnHomepage).slice(0, 6)
+  const tiles = destinations.filter((d) => d.showOnHomepage).slice(0, 9)
   const review = reviews[0]
   const finderOptions = destinations.map((d) => ({
     value: d.slug,
