@@ -47,6 +47,21 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      {
+        pathname: '/contact-himalaya.webp',
+      },
+      {
+        pathname: '/peak-climbing-banner.jpg',
+      },
+      {
+        pathname: '/footer-mountain-bg.webp',
+      },
+      {
+        pathname: '/logo.png',
+      },
+      {
+        pathname: '/team/**',
+      },
     ],
   },
   webpack: (webpackConfig) => {
