@@ -11994,7 +11994,7 @@ body:has(.tabs--nht) .header {
 }
 .pa-split {
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
+  grid-template-columns: 1fr;
   gap: 32px;
   padding-top: 28px;
   margin-top: 12px;
@@ -12015,22 +12015,23 @@ body:has(.tabs--nht) .header {
   margin: 0 0 20px;
 }
 .pa-split-right {
-  padding-left: 28px;
-  border-left: 1px solid #e1ebf0;
+  padding-left: 0;
+  border-left: 0;
+  padding-top: 28px;
+  border-top: 1px solid #e1ebf0;
+}
+.pa-split-right .cost-list--includes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
 }
 .pa-excludes-title {
   margin-top: 26px !important;
 }
-@media (max-width: 900px) {
-  .pa-split {
+@media (max-width: 640px) {
+  .pa-split-right .cost-list--includes {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .pa-split-right {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid #e1ebf0;
-    padding-top: 24px;
+    gap: 10px;
   }
 }
 
@@ -12616,7 +12617,7 @@ body:has(.tabs--nht) .header {
   box-shadow: 0 6px 18px rgba(12, 42, 60, 0.05);
 }
 .dual-cal-month {
-  padding: 14px 14px 16px;
+  padding: 18px 20px 20px;
 }
 .dual-cal-month:first-child {
   border-right: 1px solid #e4edf2;
@@ -12625,17 +12626,17 @@ body:has(.tabs--nht) .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 14px;
+  margin-bottom: 12px;
+  font-size: 15px;
   color: #102a3c;
 }
 .dual-cal-nav {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border: 0;
   background: transparent;
   color: #134e5e;
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1;
   cursor: pointer;
   border-radius: 6px;
@@ -12648,27 +12649,27 @@ body:has(.tabs--nht) .header {
   cursor: default;
 }
 .dual-cal-spacer {
-  width: 26px;
+  width: 30px;
 }
 .dual-cal-weekdays,
 .dual-cal-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2px;
+  gap: 4px;
   text-align: center;
 }
 .dual-cal-weekdays span {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #556b76;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 .dual-cal-day {
   border: 0;
   background: transparent;
-  height: 30px;
+  height: 36px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #102a3c;
   cursor: pointer;
@@ -12692,8 +12693,8 @@ body:has(.tabs--nht) .header {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 18px;
 }
 .dep-pax-left {
   display: flex;
@@ -12747,9 +12748,9 @@ body:has(.tabs--nht) .header {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 16px;
-  padding-top: 14px;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid #e1ebf0;
 }
 .dep-total-row small {
