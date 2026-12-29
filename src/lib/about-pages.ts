@@ -22,14 +22,14 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
       'Licensed Himalayan trekking guides, altitude-trained expedition leaders, and Kathmandu trip planners who know every pass, teahouse, and weather window firsthand.',
     sections: [
       {
-        heading: 'Senior Advisor & Mentor',
+        heading: 'Founder',
         body: [
-          'Guided by over two decades of firsthand Himalayan experience, our advisory leadership bridges Nepal’s rich trekking heritage with modern guest hospitality.',
+          'Built on over 25 years of firsthand Himalayan experience, The Next Horizon bridges Nepal’s rich trekking heritage with modern, transparent guest hospitality.',
         ],
         cards: [
           {
             title: 'Bhimsen Prasad Rimal',
-            subtitle: 'Chief Advisor & Senior Himalayan Mentor',
+            subtitle: 'Founder',
             image: '/team/bhimsen-prasad-rimal.jpg',
             text: 'With over 25 years of hands-on experience in Nepal’s tourism industry, Bhimsen Prasad Rimal’s journey reflects the true spirit of the Himalayas. Starting from the ground up as a porter and trekking guide, he built deep firsthand knowledge of the mountains, local communities, and what trekkers truly need on the trail. Today, he is the owner of two renowned lodges in Lukla - The Nest at Lukla and Hotel Ganesh Himal Lukla - bringing decades of authentic Khumbu hospitality, operational wisdom, and unwavering commitment to guest care to The Next Horizon.',
           },
@@ -48,16 +48,16 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
         ],
       },
       {
-        heading: 'Leadership Team',
+        heading: 'Co-Founders',
         body: [
-          'The Next Horizon (NHT) is led by a dedicated Nepali team combining Himalayan hospitality, transparent financial stewardship, and modern technology so travellers experience Nepal with care, safety, and honesty.',
+          'The Next Horizon (NHT) is co-founded and led by a dedicated Nepali team combining Himalayan hospitality, transparent financial stewardship, and modern technology so travellers experience Nepal with care, safety, and honesty.',
         ],
         cards: [
           {
             title: 'Kusal Rimal',
-            subtitle: 'Founder & Managing Director',
+            subtitle: 'Co-Founder & Managing Director',
             image: '/team/kusal-rimal.jpg?v=2',
-            text: 'Founded The Next Horizon with a vision to blend Nepal’s authentic Himalayan hospitality with modern digital planning, clear communication, and transparent travel experiences. He thinks of every journey from a traveller’s perspective - combining technology, thoughtful itinerary design, and local knowledge to make trekking in Nepal effortless, trustworthy, and deeply memorable.',
+            text: 'Co-founded The Next Horizon with a vision to blend Nepal’s authentic Himalayan hospitality with modern digital planning, clear communication, and transparent travel experiences. He thinks of every journey from a traveller’s perspective - combining technology, thoughtful itinerary design, and local knowledge to make trekking in Nepal effortless, trustworthy, and deeply memorable.',
           },
           {
             title: 'Aanand Rimal',
