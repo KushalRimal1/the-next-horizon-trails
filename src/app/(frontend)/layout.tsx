@@ -10,6 +10,7 @@ import { PreviewBanner } from '@/components/PreviewBanner'
 import { CurrencyProvider } from '@/components/CurrencyContext'
 import { SavedTripsDrawer } from '@/components/SavedTripsDrawer'
 import { SavedTripsProvider } from '@/components/SavedTripsContext'
+import { ScrollProgress } from '@/components/ScrollProgress'
 import { SeasonalAtmosphere } from '@/components/SeasonalAtmosphere'
 import { getHomepage, getSettings, isPreview } from '@/lib/data'
 import { absoluteUrl, siteUrl } from '@/lib/format'
@@ -71,6 +72,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <CurrencyProvider>
           <SavedTripsProvider>
             {preview ? <PreviewBanner serverURL={siteUrl()} /> : null}
+            <ScrollProgress />
             <Header settings={settings} topline={home.topline} />
             <PageMotion>{children}</PageMotion>
             <Footer settings={settings} />

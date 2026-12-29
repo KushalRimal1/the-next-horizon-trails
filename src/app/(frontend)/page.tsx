@@ -7,6 +7,7 @@ import { JournalCard } from '@/components/JournalCard'
 import { TripCard } from '@/components/TripCard'
 import { TripFinder } from '@/components/TripFinder'
 import { HomepageSections, SectionSlot } from '@/components/HomepageSections'
+import { NepalSeasonGuide } from '@/components/NepalSeasonGuide'
 import { TrustBadges } from '@/components/TrustBadges'
 import {
   CategoryShowcase,
@@ -157,6 +158,7 @@ export default async function HomePage() {
       </div>
 
       <TrustBadges title={settings.trustBadgesTitle} items={settings.trustBadges} />
+      <NepalSeasonGuide />
 
       <HomepageSections settings={home.sectionOrder}>
         <SectionSlot name="categories" key="categories">
