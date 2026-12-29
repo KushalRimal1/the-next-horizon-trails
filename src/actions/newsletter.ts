@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers'
 import { payloadClient } from '@/lib/data'
+import { sendNotificationEmail } from '@/lib/email'
 import { claimSubmission } from '@/lib/submission-limit'
 
 export type NewsletterState = {
@@ -62,14 +63,19 @@ export async function subscribeToNewsletter(
       overrideAccess: true,
     })
 
+    const subscriberName = str(fd, 'name', 120)
+    const source = str(fd, 'source', 120) || 'Website'
+    const sourcePage = str(fd, 'sourcePage', 300) || undefined
+
     if (existing.docs[0]) {
       await payload.update({
         collection: 'subscribers',
         id: existing.docs[0].id,
         data: {
           status: 'subscribed',
-          source: str(fd, 'source', 120) || 'Website',
-          sourcePage: str(fd, 'sourcePage', 300) || undefined,
+          name: subscriberName || undefined,
+          source,
+          sourcePage,
         },
         overrideAccess: true,
       })
@@ -78,14 +84,33 @@ export async function subscribeToNewsletter(
         collection: 'subscribers',
         data: {
           email,
-          name: str(fd, 'name', 120) || undefined,
+          name: subscriberName || undefined,
           status: 'subscribed',
-          source: str(fd, 'source', 120) || 'Website',
-          sourcePage: str(fd, 'sourcePage', 300) || undefined,
+          source,
+          sourcePage,
         },
         overrideAccess: true,
       })
     }
+
+    await sendNotificationEmail(payload, {
+      subject: `New newsletter subscriber – ${subscriberName || email}`,
+      text: [
+        `New newsletter signup on The Next Horizon Trails:`,
+        `Name: ${subscriberName || '-'}`,
+        `Email: ${email}`,
+        `Source: ${source}`,
+        `Page: ${sourcePage || '-'}`,
+      ].join('\n'),
+      replyTo: email,
+      senderName: subscriberName || email,
+      formFields: {
+        name: subscriberName || '-',
+        email,
+        source,
+        page: sourcePage || '-',
+      },
+    })
 
     return {
       status: 'success',
