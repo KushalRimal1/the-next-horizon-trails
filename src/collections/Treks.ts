@@ -10,7 +10,8 @@ export const Treks: CollectionConfig = {
   admin: {
     group: 'Trekking',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'destination', 'durationDays', 'contentStatus', '_status', 'updatedAt'],
+    defaultColumns: ['title', 'destination', 'durationDays', 'pricing.priceFrom', '_status', 'updatedAt'],
+    listSearchableFields: ['title', 'slug'],
     preview: (doc) => previewUrl('treks', doc?.slug as string),
     livePreview: { url: ({ data }) => previewUrl('treks', data?.slug as string) },
   },

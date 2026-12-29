@@ -260,3 +260,43 @@
 .tnh-template-pill:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+
+.tnh-regions-panel {
+  margin-bottom: 20px;
+}
+
+.tnh-region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.tnh-region-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--theme-elevation-150, #dce6ec);
+  border-radius: 10px;
+  background: var(--theme-elevation-50, #f8fbfc);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+
+  strong {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 12.5px;
+    color: #1698b0;
+    font-weight: 600;
+  }
+
+  &:hover {
+    border-color: #1698b0;
+    background: var(--theme-elevation-100, #eef6f9);
+    transform: translateY(-1px);
+  }
+}

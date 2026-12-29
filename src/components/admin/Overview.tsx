@@ -80,6 +80,19 @@ export async function Overview({ payload, user }: { payload: Payload; user?: Use
 
   const [treks, tours, helis, posts] = counts
 
+  const regionCounts = new Map<string, { id: number; name: string; count: number }>()
+  for (const doc of treksAudit.docs) {
+    const dest = typeof doc.destination === 'object' && doc.destination ? doc.destination : null
+    if (!dest) continue
+    const existing = regionCounts.get(dest.slug)
+    if (existing) {
+      existing.count += 1
+    } else {
+      regionCounts.set(dest.slug, { id: dest.id, name: dest.name, count: 1 })
+    }
+  }
+  const regionCards = [...regionCounts.values()].sort((a, b) => b.count - a.count)
+
   return (
     <section className="tnh-overview" aria-labelledby="tnh-dashboard-title">
       <div className="tnh-welcome">
@@ -127,6 +140,33 @@ export async function Overview({ payload, user }: { payload: Payload; user?: Use
           <strong>{mediaCount.totalDocs}</strong>
           <small>optimised images</small>
         </Link>
+      </div>
+
+      <div className="tnh-panel tnh-regions-panel" role="region" aria-label="Manage packages by region">
+        <div className="tnh-panel-head">
+          <h2>Manage Packages by Region</h2>
+          <Link href="/admin/collections/treks">View all treks →</Link>
+        </div>
+        <div className="tnh-region-grid">
+          {regionCards.map((region) => (
+            <Link
+              key={region.id}
+              href={`/admin/collections/treks?where[destination][equals]=${region.id}`}
+              className="tnh-region-card"
+            >
+              <strong>{region.name} Region</strong>
+              <span>{region.count} {region.count === 1 ? 'package' : 'packages'} →</span>
+            </Link>
+          ))}
+          <Link href="/admin/collections/tours" className="tnh-region-card">
+            <strong>Cultural &amp; Day Tours</strong>
+            <span>{tours.published + tours.draft} packages →</span>
+          </Link>
+          <Link href="/admin/collections/helicopter-tours" className="tnh-region-card">
+            <strong>Helicopter Flights</strong>
+            <span>{helis.published + helis.draft} packages →</span>
+          </Link>
+        </div>
       </div>
 
       <div className="tnh-workspace-grid">
