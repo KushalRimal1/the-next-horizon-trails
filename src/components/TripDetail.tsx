@@ -620,49 +620,20 @@ export async function TripDetail(props: Props) {
             <StandardPackagePricing
               title={trip.title}
               price={price}
+              durationDays={trip.durationDays}
               customTiers={trip.pricing?.groupPrices}
+              inclusions={trip.included}
             />
-
-            <div className="pa-split">
-              <div className="pa-split-left">
-                <h3>Book your own private small group trip</h3>
-                <p className="pa-split-note">
-                  **Discounts are determined exclusively by the size of your group. We do not add
-                  additional members to your group.
-                </p>
-                <DepartureDates pricing={trip.pricing} title={trip.title} />
+            {trip.excluded?.length ? (
+              <div className="pa-excludes-box">
+                <h3>Cost Excludes</h3>
+                <ul className="cost-list cost-list--excludes">
+                  {trip.excluded.map((i) => (
+                    <li key={i.id}>{i.text}</li>
+                  ))}
+                </ul>
               </div>
-
-              {trip.included?.length || trip.excluded?.length ? (
-                <div className="pa-split-right" id="inclusions">
-                  {trip.included?.length ? (
-                    <>
-                      <h3>Cost Includes</h3>
-                      <ul className="cost-list cost-list--includes">
-                        {trip.included.map((i) => (
-                          <li key={i.id}>{i.text}</li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : null}
-                  {trip.excluded?.length ? (
-                    <>
-                      <h3 className="pa-excludes-title">Cost Excludes</h3>
-                      <ul className="cost-list cost-list--excludes">
-                        {trip.excluded.map((i) => (
-                          <li key={i.id}>{i.text}</li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : null}
-                  {sample ? (
-                    <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>
-                      Typical inclusions. The exact list is confirmed in your personal quote.
-                    </p>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
+            ) : null}
           </section>
 
           <KnowBeforeYouGo
