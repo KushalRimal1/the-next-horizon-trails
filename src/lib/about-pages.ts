@@ -56,7 +56,7 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
           {
             title: 'Kusal Rimal',
             subtitle: 'Founder & Managing Director',
-            image: '/team/kusal-rimal.jpg',
+            image: '/team/kusal-rimal.jpg?v=2',
             text: 'Founded The Next Horizon with a vision to blend Nepal’s authentic Himalayan hospitality with modern digital planning, clear communication, and transparent travel experiences. He thinks of every journey from a traveller’s perspective - combining technology, thoughtful itinerary design, and local knowledge to make trekking in Nepal effortless, trustworthy, and deeply memorable.',
           },
           {
