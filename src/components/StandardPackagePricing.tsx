@@ -91,8 +91,6 @@ export function StandardPackagePricing({
   inclusions?: { id?: string | null; text?: string | null }[] | null
 }) {
   const [activeTier, setActiveTier] = useState<TierKey>('standard')
-  const [mode, setMode] = useState<'group' | 'private'>('group')
-  const [selectedDep, setSelectedDep] = useState<string>('')
   const [pax, setPax] = useState<number>(1)
 
   const today = useMemo(() => {
@@ -113,30 +111,12 @@ export function StandardPackagePricing({
     ? getGroupPriceTiers(tierBase, activeTier === 'standard' ? customTiers : null)
     : []
 
-  const groupDepartures = useMemo(() => {
-    const days = Math.max(1, durationDays || 10)
-    return [3, 7, 14, 21, 30, 45].map((offset) => {
-      const start = addDays(today, offset)
-      const end = addDays(start, days - 1)
-      return {
-        id: formatIso(start),
-        startLabel: formatShortDate(start),
-        endLabel: end.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
-        price: Math.round(tierBase * 0.95),
-      }
-    })
-  }, [today, durationDays, tierBase])
-
-  const selectedDepId = selectedDep || groupDepartures[0]?.id || ''
   const leftMonth = new Date(today.getFullYear(), today.getMonth() + calOffset, 1)
   const rightMonth = new Date(today.getFullYear(), today.getMonth() + calOffset + 1, 1)
   const privateUnitPrice = rateForPax(tierBase, pax)
   const privateTotal = privateUnitPrice * pax
 
-  const bookHref =
-    mode === 'group'
-      ? `/contact?trip=${encodeURIComponent(`${title} (${tierMeta.label} · ${selectedDepId})`)}#inquiry-form`
-      : `/contact?trip=${encodeURIComponent(`${title} (${tierMeta.label} Private · ${formatIso(privateDate)} · ${pax} pax)`)}#inquiry-form`
+  const bookHref = `/contact?trip=${encodeURIComponent(`${title} (${tierMeta.label} Private · ${formatIso(privateDate)} · ${pax} pax)`)}#inquiry-form`
 
   if (!hasPrice && !customTiers?.length) return null
 
@@ -190,70 +170,15 @@ export function StandardPackagePricing({
         </div>
       </div>
 
-      {/* Group Departure / Private Trip Split */}
+      {/* Private Trip Dual-Month Calendar & Cost Includes */}
       <div className="pa-split">
         <div className="pa-split-left">
-          <div className="dep-mode-tabs" role="tablist" aria-label="Booking type">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'group'}
-              className={`dep-mode-tab${mode === 'group' ? ' is-active' : ''}`}
-              onClick={() => setMode('group')}
-            >
-              Join a Group Departure
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'private'}
-              className={`dep-mode-tab${mode === 'private' ? ' is-active' : ''}`}
-              onClick={() => setMode('private')}
-            >
-              Private Trip
-            </button>
-          </div>
-
-          {mode === 'group' ? (
-            <div className="dep-group-box">
-              <h3>Join a fixed group departure</h3>
-              <p className="pa-split-note">
-                Travel with other trekkers on a set date. Choose a departure below.
-              </p>
-              <div className="dep-group-list">
-                {groupDepartures.map((dep) => {
-                  const active = selectedDepId === dep.id
-                  return (
-                    <button
-                      key={dep.id}
-                      type="button"
-                      className={`dep-group-row${active ? ' is-selected' : ''}`}
-                      onClick={() => setSelectedDep(dep.id)}
-                    >
-                      <span className="dep-radio" aria-hidden="true" />
-                      <span className="dep-dates">
-                        <strong>{dep.startLabel}</strong>
-                        <small>to {dep.endLabel}</small>
-                      </span>
-                      <span className="dep-status">AVAILABLE</span>
-                      <strong className="dep-row-price">
-                        US$ {dep.price.toLocaleString('en-US')}
-                      </strong>
-                    </button>
-                  )
-                })}
-              </div>
-              <a href={bookHref} className="dep-book-btn">
-                Book Selected Departure →
-              </a>
-            </div>
-          ) : (
-            <div className="dep-private-box">
-              <h3>Book your own private small group trip</h3>
-              <p className="pa-split-note">
-                **Discounts are determined exclusively by the size of your group. We do not add
-                additional members to your group.
-              </p>
+          <div className="dep-private-box">
+            <h3>Book your own private small group trip</h3>
+            <p className="pa-split-note">
+              **Discounts are determined exclusively by the size of your group. We do not add
+              additional members to your group.
+            </p>
 
               <span className="dep-cal-label">Select Departure Date</span>
               <div className="dual-cal">
@@ -362,7 +287,6 @@ export function StandardPackagePricing({
                 </a>
               </div>
             </div>
-          )}
         </div>
 
         {inclusions?.length ? (
