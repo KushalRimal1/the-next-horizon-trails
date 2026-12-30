@@ -48,9 +48,13 @@ export const AboutPage: GlobalConfig = {
     },
     {
       name: 'coFounders',
-      label: 'Co-Founders (Our Team page)',
+      label: 'Founder & Co-Founders (Our Team page)',
       type: 'array',
-      labels: { singular: 'Co-Founder', plural: 'Co-Founders' },
+      labels: { singular: 'Leader', plural: 'Founder & Co-Founders' },
+      admin: {
+        description:
+          'Tip: Set Role to "Founder" to display in the Founder section; all other roles display under Co-Founders. Each member automatically gets a full profile page at /about/our-team/<name>.',
+      },
       fields: [
         { name: 'name', type: 'text', required: true },
         { name: 'role', type: 'text', defaultValue: 'Co-Founder', localized: true },

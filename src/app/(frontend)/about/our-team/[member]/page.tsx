@@ -5,24 +5,59 @@ import { ContactBand } from '@/components/Bands'
 import { SimplePageHeader } from '@/components/SimplePageHeader'
 import { ABOUT_SUBPAGES } from '@/lib/about-pages'
 import { getAbout } from '@/lib/data'
+import { mediaSrc } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
+import type { AboutPage as AboutPageDoc, Media } from '@/payload-types'
 
 export const revalidate = 3600
+export const dynamicParams = true
 
-function getAllTeamMembers() {
-  const sections = ABOUT_SUBPAGES['our-team'].sections
-  return sections.flatMap((s) => s.cards ?? []).filter((c) => Boolean(c.slug))
+type TeamMemberCard = {
+  slug: string
+  title: string
+  subtitle?: string
+  text: string
+  image?: string
+}
+
+const slugifyName = (name: string) =>
+  name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+function getAllTeamMembers(about: AboutPageDoc): TeamMemberCard[] {
+  if (about.coFounders?.length) {
+    return about.coFounders.map((c) => {
+      const media = typeof c.photo === 'object' && c.photo ? (c.photo as Media) : null
+      return {
+        slug: slugifyName(c.name),
+        title: c.name,
+        subtitle: c.role || 'Co-Founder',
+        text: c.bio,
+        image: media?.url ? mediaSrc(media.url) : c.photoUrl || undefined,
+      }
+    })
+  }
+  return ABOUT_SUBPAGES['our-team'].sections
+    .flatMap((s) => s.cards ?? [])
+    .filter((c): c is TeamMemberCard => Boolean(c.slug))
 }
 
 type Params = { params: Promise<{ member: string }> }
 
 export async function generateStaticParams() {
-  return getAllTeamMembers().map((m) => ({ member: m.slug! }))
+  return ABOUT_SUBPAGES['our-team'].sections
+    .flatMap((s) => s.cards ?? [])
+    .filter((c) => Boolean(c.slug))
+    .map((m) => ({ member: m.slug! }))
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { member } = await params
-  const person = getAllTeamMembers().find((m) => m.slug === member)
+  const about = await getAbout()
+  const person = getAllTeamMembers(about).find((m) => m.slug === member)
   if (!person) return {}
   return buildMetadata({
     title: `${person.title} - ${person.subtitle ?? 'Our Team'}`,
@@ -33,8 +68,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function TeamMemberProfilePage({ params }: Params) {
   const { member } = await params
-  const [about] = await Promise.all([getAbout()])
-  const person = getAllTeamMembers().find((m) => m.slug === member)
+  const about = await getAbout()
+  const person = getAllTeamMembers(about).find((m) => m.slug === member)
   if (!person) notFound()
 
   return (
@@ -62,7 +97,7 @@ export default async function TeamMemberProfilePage({ params }: Params) {
               <span className="team-role-pill">{person.subtitle}</span>
             ) : null}
             <h2>{person.title}</h2>
-            <p>{person.text}</p>
+            <p style={{ whiteSpace: 'pre-line' }}>{person.text}</p>
 
             <div className="member-detail-actions">
               <Link href="/about/our-team" className="text-link">

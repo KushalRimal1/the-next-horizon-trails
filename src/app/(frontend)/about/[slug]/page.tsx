@@ -14,6 +14,18 @@ export const dynamicParams = true
 
 type Params = { params: Promise<{ slug: string }> }
 
+const slugifyName = (name: string) =>
+  name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+const isFounderRole = (role?: string | null) => {
+  const r = (role || '').toLowerCase()
+  return r.includes('founder') && !r.includes('co-founder') && !r.includes('cofounder')
+}
+
 function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | null {
   if (slug === 'our-team') {
     const fallback = ABOUT_SUBPAGES['our-team']
@@ -21,17 +33,27 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
     const coFoundersFallback = fallback.sections[1]
     const guidesFallback = fallback.sections[2]
     const plannersFallback = fallback.sections[3]
-    const cmsCoFounders = about.coFounders?.length
+
+    const cmsLeaders = about.coFounders?.length
       ? about.coFounders.map((c) => {
           const media = typeof c.photo === 'object' && c.photo ? (c.photo as Media) : null
           return {
+            slug: slugifyName(c.name),
             title: c.name,
             subtitle: c.role || 'Co-Founder',
             text: c.bio,
             image: media?.url ? mediaSrc(media.url) : c.photoUrl || undefined,
           }
         })
-      : coFoundersFallback?.cards
+      : []
+
+    const founderCards = cmsLeaders.length
+      ? cmsLeaders.filter((m) => isFounderRole(m.subtitle))
+      : (advisorSection?.cards ?? [])
+    const coFounderCards = cmsLeaders.length
+      ? cmsLeaders.filter((m) => !isFounderRole(m.subtitle))
+      : (coFoundersFallback?.cards ?? [])
+
     const cmsGuides = about.guides?.length
       ? about.guides.map((g, i) => {
           const media = typeof g.photo === 'object' && g.photo ? (g.photo as Media) : null
@@ -51,8 +73,8 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
     return {
       ...fallback,
       sections: [
-        advisorSection,
-        { ...coFoundersFallback, cards: cmsCoFounders },
+        ...(founderCards.length ? [{ heading: 'Founder', cards: founderCards }] : []),
+        ...(coFounderCards.length ? [{ heading: 'Co-Founders', cards: coFounderCards }] : []),
         ...(cmsGuides.length ? [{ ...guidesFallback, cards: cmsGuides }] : []),
         { ...plannersFallback, body: plannersBody },
       ],
