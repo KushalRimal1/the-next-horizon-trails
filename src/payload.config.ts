@@ -44,7 +44,11 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · The Next Horizon admin' },
     avatar: 'default', // no third-party Gravatar requests
-    components: { beforeDashboard: ['/components/admin/Overview#Overview'], beforeLogin: ['/components/admin/SetupNotice#SetupNotice'] },
+    components: {
+      beforeDashboard: ['/components/admin/Overview#Overview'],
+      beforeLogin: ['/components/admin/SetupNotice#SetupNotice'],
+      providers: ['/components/admin/FormatToolbarProvider#FormatToolbarProvider'],
+    },
     livePreview: {
       breakpoints: [
         { label: 'Mobile', name: 'mobile', width: 390, height: 844 },

@@ -24,7 +24,9 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { ExportInquiries as ExportInquiries_73271c71b05b27768edec61a2a51ee1a } from '../../../components/admin/ExportInquiries'
 import { Overview as Overview_50056eb966237e51038cb651e847dbf5 } from '../../../components/admin/Overview'
 import { SetupNotice as SetupNotice_bac38ff6ea3495df62d93c5c935fbf88 } from '../../../components/admin/SetupNotice'
+import { FormatToolbarProvider as FormatToolbarProvider_5e1ba56d5320960d3c871de77b71389b } from '../../../components/admin/FormatToolbarProvider'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -54,5 +56,7 @@ export const importMap = {
   "/components/admin/ExportInquiries#ExportInquiries": ExportInquiries_73271c71b05b27768edec61a2a51ee1a,
   "/components/admin/Overview#Overview": Overview_50056eb966237e51038cb651e847dbf5,
   "/components/admin/SetupNotice#SetupNotice": SetupNotice_bac38ff6ea3495df62d93c5c935fbf88,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "/components/admin/FormatToolbarProvider#FormatToolbarProvider": FormatToolbarProvider_5e1ba56d5320960d3c871de77b71389b,
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }
