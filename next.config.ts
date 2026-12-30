@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentUpgrade: 'security',
-    cpus: 2,
+    cpus: 1,
   },
   distDir: process.env.TNH_PUBLIC_PREVIEW === '1' ? '.next-preview' : '.next',
   async headers() {

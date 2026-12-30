@@ -281,17 +281,35 @@ export const getCategories = cache(async (limit = 100) => {
   return docs
 })
 
+async function withRetry<T>(fn: () => Promise<T>, retries = 3): Promise<T> {
+  let lastErr: unknown
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fn()
+    } catch (err) {
+      lastErr = err
+      const msg = String(err) + String((err as { cause?: unknown })?.cause ?? '')
+      const isSocket = /fetch failed|UND_ERR_SOCKET|other side closed|ECONNRESET/i.test(msg)
+      if (!isSocket || i === retries - 1) throw err
+      await new Promise((r) => setTimeout(r, 250 * (i + 1)))
+    }
+  }
+  throw lastErr
+}
+
 export const getCategoryBySlug = cache(async (slug: string) => {
   const cacheKey = `category:${slug}`
   const cached = getCached<TripCategory | null>(cacheKey)
   if (cached !== undefined) return cached
   const payload = await payloadClient()
-  const res = await payload.find({
-    collection: 'trip-categories',
-    where: { slug: { equals: slug } },
-    limit: 1,
-    depth: 2,
-  })
+  const res = await withRetry(() =>
+    payload.find({
+      collection: 'trip-categories',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 2,
+    }),
+  )
   const doc = (res.docs[0] as TripCategory) ?? null
   if (doc) setCached(cacheKey, doc, 300_000)
   return doc
