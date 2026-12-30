@@ -126,7 +126,6 @@ export function StandardPackagePricing({
       <div className="std-pkg-tab-row" role="tablist" aria-label="Package tier">
         {TIERS.map((t) => {
           const tBase = Math.round(baseRaw * t.multiplier)
-          const tLowest = Math.min(...getGroupPriceTiers(tBase, t.key === 'standard' ? customTiers : null).map((r) => r.price))
           const isActive = t.key === activeTier
           return (
             <button
@@ -137,7 +136,7 @@ export function StandardPackagePricing({
               className={`std-pkg-tab${isActive ? ' is-active' : ''}`}
               onClick={() => setActiveTier(t.key)}
             >
-              <span className="std-pkg-from">FROM ${tLowest.toLocaleString('en-US')}</span>
+              <span className="std-pkg-from">FROM ${tBase.toLocaleString('en-US')}</span>
               <strong className="std-pkg-tab-title">{t.label}</strong>
             </button>
           )
