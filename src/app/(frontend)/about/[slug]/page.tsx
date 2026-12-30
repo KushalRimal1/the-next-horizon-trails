@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ContactBand } from '@/components/Bands'
 import { FormattedText } from '@/components/FormattedText'
 import { PageHero } from '@/components/PageHero'
+import { ReviewForm } from '@/components/ReviewForm'
 import { ABOUT_SUBPAGES, ABOUT_SUBPAGE_SLUGS, type AboutSubpage } from '@/lib/about-pages'
 import { getAbout, getApprovedReviews } from '@/lib/data'
 import { mediaSrc } from '@/lib/format'
@@ -268,8 +269,26 @@ export default async function AboutSubpageRoute({ params }: Params) {
               ))}
             </div>
           ) : (
-            <p className="muted">Verified guest reviews are being updated. Contact us for recent trip references.</p>
+            <p className="muted">No reviews published yet — be the first to share your journey below.</p>
           )}
+
+          <div
+            id="leave-a-review"
+            className="narrow"
+            style={{
+              marginTop: 56,
+              paddingTop: 40,
+              borderTop: '1px solid rgba(16, 46, 40, 0.12)',
+            }}
+          >
+            <span className="section-kicker">Share your story</span>
+            <h2 style={{ marginBottom: 8 }}>Leave a review</h2>
+            <p className="muted" style={{ marginBottom: 24 }}>
+              Travelled with The Next Horizon Trails? Your honest feedback helps fellow adventurers
+              plan with confidence.
+            </p>
+            <ReviewForm />
+          </div>
         </section>
       ) : null}
 

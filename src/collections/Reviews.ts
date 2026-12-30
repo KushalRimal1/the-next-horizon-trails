@@ -26,7 +26,7 @@ export const Reviews: CollectionConfig = {
   hooks: {
     afterChange: [
       async (args) => {
-        await revalidatePaths(['/'])(args as never)
+        await revalidatePaths(['/', '/about/reviews'])(args as never)
         return args.doc
       },
     ],
