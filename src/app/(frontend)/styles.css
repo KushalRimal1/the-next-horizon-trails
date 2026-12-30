@@ -2386,9 +2386,9 @@ body::before {
    Appended so the original, working styles above stay intact.
    ═══════════════════════════════════════════════════════════════════════ */
 :root {
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
   --cream: #f2eee4;
   --cream-deep: #e8e2d3;
   --gold-soft: #f3dfb8;
@@ -4039,18 +4039,17 @@ body {
 }
 .trip-kind {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 10px;
+  left: 10px;
   z-index: 2;
-  padding: 6px 9px;
-  border-radius: 99px;
-  background: rgba(16, 46, 38, 0.78);
+  padding: 5px 8px;
+  border-radius: 3px;
+  background: rgba(12, 40, 36, 0.86);
   color: #fff;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  backdrop-filter: blur(6px);
 }
 .trip-badges {
   position: absolute;
@@ -13243,11 +13242,11 @@ body:has(.tabs--nht) .header {
 .review-showcase {
   display: grid;
   grid-template-columns: minmax(300px, 0.95fr) minmax(320px, 1.15fr);
-  border-radius: 22px;
+  border-radius: 6px;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid #dfe7e3;
-  box-shadow: 0 24px 60px rgba(16, 46, 40, 0.1);
+  border: 1px solid #d7e0dd;
+  box-shadow: 0 12px 32px rgba(16, 46, 40, 0.08);
 }
 .review-showcase--success {
   display: block;
@@ -13624,4 +13623,65 @@ body:has(.tabs--nht) .header {
   .review-visual-content {
     padding: 26px 20px;
   }
+}
+
+/* ── Currency Switcher (Auto-detected by region + manual override) ─── */
+.currency-switcher {
+  display: inline-flex;
+  align-items: center;
+}
+.currency-switcher select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #f4f7f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23102e28' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  border: 1px solid #cbd6d2;
+  border-radius: 4px;
+  color: #102e28;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 6px 24px 6px 10px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.currency-switcher select:hover,
+.currency-switcher select:focus {
+  border-color: #102e28;
+  background-color: #ffffff;
+  outline: none;
+}
+
+/* ── Authentic Editorial Corners & Clean Outfitter Badges ──────────── */
+.btn,
+.review-submit-btn,
+.dep-book-btn {
+  border-radius: 4px !important;
+}
+.trip-card,
+.info-box,
+.review-card,
+.book-card,
+.book-form-card,
+.book-summary-card,
+.std-pkg-panel,
+.dep-private-box,
+.dual-cal-month {
+  border-radius: 6px !important;
+}
+.trip-card .trip-dest-badge,
+.trip-card .trip-duration-badge,
+.trip-card .trip-label,
+.trip-badges .badge,
+.team-role-pill,
+.review-eyebrow,
+.review-rating-pill {
+  border-radius: 3px !important;
+}
+.review-star-btn,
+.review-input,
+.review-textarea,
+.review-consent-box,
+.review-live-preview {
+  border-radius: 4px !important;
 }

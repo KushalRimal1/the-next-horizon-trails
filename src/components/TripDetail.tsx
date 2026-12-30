@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ContactBand } from './Bands'
+import { MoneyText } from './CurrencyContext'
 import { DepartureDates } from './DepartureDates'
 import { ElevationProfile } from './ElevationProfile'
 import { FormattedText } from './FormattedText'
@@ -750,7 +751,7 @@ export async function TripDetail(props: Props) {
                   : 'Tailor-Made Price'}
               </span>
               <span className="price">
-                {formatPrice(price, currency)} <small>{currency}</small>
+                <MoneyText amountUsd={price} showCode />
               </span>
               <p className="book-duration">
                 <svg
@@ -786,9 +787,13 @@ export async function TripDetail(props: Props) {
                     <li key={tier.label}>
                       <span>{tier.label}</span>
                       <strong>
-                        {tier.price <= 0
-                          ? 'Custom quote'
-                          : `$${tier.price.toLocaleString('en-US')} / ${trip.pricing?.basis || 'person'}`}
+                        {tier.price <= 0 ? (
+                          'Custom quote'
+                        ) : (
+                          <>
+                            <MoneyText amountUsd={tier.price} /> / {trip.pricing?.basis || 'person'}
+                          </>
+                        )}
                       </strong>
                     </li>
                   ))}

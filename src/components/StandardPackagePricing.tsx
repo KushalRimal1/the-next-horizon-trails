@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useCurrency } from './CurrencyContext'
 import { getGroupPriceTiers, type CmsGroupPrice } from '@/lib/group-pricing'
 
 type TierKey = 'standard' | 'comfort' | 'luxury'
@@ -90,6 +91,7 @@ export function StandardPackagePricing({
   customTiers?: CmsGroupPrice[] | null
   inclusions?: { id?: string | null; text?: string | null }[] | null
 }) {
+  const { currency, formatMoney } = useCurrency()
   const [activeTier, setActiveTier] = useState<TierKey>('standard')
   const [pax, setPax] = useState<number>(1)
 
@@ -165,7 +167,7 @@ export function StandardPackagePricing({
               className={`std-pkg-tab${isActive ? ' is-active' : ''}`}
               onClick={() => setActiveTier(t.key)}
             >
-              <span className="std-pkg-from">FROM ${tBase.toLocaleString('en-US')}</span>
+              <span className="std-pkg-from">FROM {formatMoney(tBase)}</span>
               <strong className="std-pkg-tab-title">{t.label}</strong>
             </button>
           )
@@ -192,7 +194,7 @@ export function StandardPackagePricing({
                 <strong className="std-pkg-price">
                   {row.price <= 0
                     ? 'Custom quote'
-                    : `$${row.price.toLocaleString('en-US')} / person`}
+                    : `${formatMoney(row.price)} / person`}
                 </strong>
               </li>
             ))}
@@ -309,12 +311,12 @@ export function StandardPackagePricing({
                   <small>
                     {isCustomQuote
                       ? `Selected: ${formatShortDate(privateDate)} · 11+ participants`
-                      : `Selected: ${formatShortDate(privateDate)} · $${privateUnitPrice.toLocaleString('en-US')} × ${paxDisplay}`}
+                      : `Selected: ${formatShortDate(privateDate)} · ${formatMoney(privateUnitPrice)} × ${paxDisplay}`}
                   </small>
                   <strong className="dep-total-price">
                     {isCustomQuote
                       ? 'Custom quote'
-                      : `US $${privateTotal.toLocaleString('en-US')}`}
+                      : `${currency} ${formatMoney(privateTotal)}`}
                   </strong>
                 </div>
                 <a href={bookHref} className="dep-book-btn dep-book-btn--inline">
