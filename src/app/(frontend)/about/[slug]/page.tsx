@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactBand } from '@/components/Bands'
+import { InternalSeoLinks } from '@/components/InternalSeoLinks'
 import { FormattedText } from '@/components/FormattedText'
 import { PageHero } from '@/components/PageHero'
 import { ReviewForm } from '@/components/ReviewForm'
@@ -277,6 +278,11 @@ export default async function AboutSubpageRoute({ params }: Params) {
           </div>
         </section>
       ) : null}
+
+      <InternalSeoLinks
+        kicker="Popular journeys"
+        heading="Explore our flagship Nepal treks & tours"
+      />
 
       <ContactBand image={about.image} />
     </>

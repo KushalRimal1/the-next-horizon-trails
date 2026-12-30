@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactBand } from '@/components/Bands'
+import { InternalSeoLinks } from '@/components/InternalSeoLinks'
 import { FormattedText } from '@/components/FormattedText'
 import { SimplePageHeader } from '@/components/SimplePageHeader'
 import { ABOUT_SUBPAGES } from '@/lib/about-pages'
@@ -113,6 +114,11 @@ export default async function TeamMemberProfilePage({ params }: Params) {
           </div>
         </div>
       </section>
+
+      <InternalSeoLinks
+        kicker="Popular journeys"
+        heading="Explore our flagship Nepal treks & tours"
+      />
 
       <ContactBand image={about.image} />
     </>

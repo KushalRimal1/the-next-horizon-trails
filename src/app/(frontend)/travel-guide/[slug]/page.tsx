@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactBand } from '@/components/Bands'
+import { InternalSeoLinks } from '@/components/InternalSeoLinks'
 import { JsonLd } from '@/components/JsonLd'
 import { PageHero } from '@/components/PageHero'
 import { RichText, lexicalToPlainText } from '@/components/RichText'
@@ -100,6 +101,10 @@ export default async function PostPage({ params }: Params) {
           </p>
         </div>
       </article>
+      <InternalSeoLinks
+        kicker="Plan your trek"
+        heading="Popular treks & tours featured by our guides"
+      />
       <ContactBand image={post.coverImage} />
       <JsonLd
         data={{
