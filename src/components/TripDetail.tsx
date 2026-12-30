@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { ContactBand } from './Bands'
-import { MoneyText } from './CurrencyContext'
 import { DepartureDates } from './DepartureDates'
 import { ElevationProfile } from './ElevationProfile'
 import { FormattedText } from './FormattedText'
@@ -216,7 +215,10 @@ export async function TripDetail(props: Props) {
   }
   const designTpl = settings.designTemplate
   const tripLayout = designTpl?.tripLayout || 'classic-sidebar'
-  const formatOverride = trip.contentFormatOverride && trip.contentFormatOverride !== 'inherit' ? trip.contentFormatOverride : null
+  const formatOverride =
+    trip.contentFormatOverride && trip.contentFormatOverride !== 'inherit'
+      ? trip.contentFormatOverride
+      : null
   const effectiveItineraryFormat =
     formatOverride && formatOverride !== 'text-only'
       ? formatOverride
@@ -247,7 +249,7 @@ export async function TripDetail(props: Props) {
       label: 'Route Map',
       show: Boolean(
         (trip.routeMap && typeof trip.routeMap === 'object') ||
-          land?.itinerary?.some((d) => (d as Day).overnightAltitude != null),
+        land?.itinerary?.some((d) => (d as Day).overnightAltitude != null),
       ),
     },
     { id: 'know-before-you-go', label: 'Trip Info', show: true },
@@ -287,9 +289,7 @@ export async function TripDetail(props: Props) {
                   >
                     <Img media={g.media} sizes="(max-width: 900px) 50vw, 320px" />
                     {idx === bentoThumbs.length - 1 && gallery.length > 0 ? (
-                      <span className="trip-bento-viewall">
-                        View All ({gallery.length + 1})
-                      </span>
+                      <span className="trip-bento-viewall">View All ({gallery.length + 1})</span>
                     ) : null}
                   </a>
                 ))}
@@ -618,7 +618,9 @@ export async function TripDetail(props: Props) {
           ) : null}
 
           <section id="price-availability" aria-labelledby="h-price-avail" className="pa-section">
-            <h2 id="h-price-avail" className="pa-heading">Price &amp; Availability</h2>
+            <h2 id="h-price-avail" className="pa-heading">
+              Price &amp; Availability
+            </h2>
             <StandardPackagePricing
               title={trip.title}
               price={price}
@@ -672,7 +674,9 @@ export async function TripDetail(props: Props) {
                   <details key={item.id ?? item.title} className="kbyg-item">
                     <summary>
                       <span>{item.title}</span>
-                      <span className="kbyg-chevron" aria-hidden="true">⌄</span>
+                      <span className="kbyg-chevron" aria-hidden="true">
+                        ⌄
+                      </span>
                     </summary>
                     <div className="kbyg-body">
                       <p style={{ whiteSpace: 'pre-line' }}>
@@ -733,13 +737,18 @@ export async function TripDetail(props: Props) {
               <LightboxGallery images={gallery} title={trip.title} />
             </section>
           ) : null}
-
         </div>
 
         <aside className="detail-aside" aria-label="Plan this trip">
           <div className="book-box book-box--ref">
             <span className="book-ribbon">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
               {settings.tripDetail?.bookingRibbon || 'Featured'}
@@ -751,7 +760,7 @@ export async function TripDetail(props: Props) {
                   : 'Tailor-Made Price'}
               </span>
               <span className="price">
-                <MoneyText amountUsd={price} showCode />
+                {formatPrice(price, currency)} <small>{currency}</small>
               </span>
               <p className="book-duration">
                 <svg
@@ -787,13 +796,9 @@ export async function TripDetail(props: Props) {
                     <li key={tier.label}>
                       <span>{tier.label}</span>
                       <strong>
-                        {tier.price <= 0 ? (
-                          'Custom quote'
-                        ) : (
-                          <>
-                            <MoneyText amountUsd={tier.price} /> / {trip.pricing?.basis || 'person'}
-                          </>
-                        )}
+                        {tier.price <= 0
+                          ? 'Custom quote'
+                          : `$${tier.price.toLocaleString('en-US')} / ${trip.pricing?.basis || 'person'}`}
                       </strong>
                     </li>
                   ))}
@@ -1015,11 +1020,14 @@ export async function TripDetail(props: Props) {
                   <h3>{item.title}</h3>
                   <p className="related-card-meta">
                     {formatDays(item.durationDays)}
-                    <span className="stars" aria-hidden="true"> · ★★★★★</span>
+                    <span className="stars" aria-hidden="true">
+                      {' '}
+                      · ★★★★★
+                    </span>
                   </p>
                   {item.priceFrom != null ? (
                     <strong className="related-card-price">
-                      <MoneyText amountUsd={item.priceFrom} showCode />
+                      US {formatPrice(item.priceFrom, item.currency ?? undefined)}
                     </strong>
                   ) : null}
                 </div>

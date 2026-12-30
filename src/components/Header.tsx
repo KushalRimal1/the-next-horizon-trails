@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { CurrencySelector } from './CurrencyContext'
 import { DesktopNav, MobileNav } from './HeaderNav'
 import { HeaderSavedButton } from './HeaderSavedButton'
 import { HeaderSearch } from './HeaderSearch'
@@ -153,7 +152,6 @@ export async function Header({
 
           <div className="header-top-right">
             <div className="header-top-tools">
-              <CurrencySelector />
               <HeaderSavedButton />
               <div className="header-mobile-controls">
                 <HeaderSearch />
