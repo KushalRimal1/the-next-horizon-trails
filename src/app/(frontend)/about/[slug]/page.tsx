@@ -272,21 +272,7 @@ export default async function AboutSubpageRoute({ params }: Params) {
             <p className="muted">No reviews published yet — be the first to share your journey below.</p>
           )}
 
-          <div
-            id="leave-a-review"
-            className="narrow"
-            style={{
-              marginTop: 56,
-              paddingTop: 40,
-              borderTop: '1px solid rgba(16, 46, 40, 0.12)',
-            }}
-          >
-            <span className="section-kicker">Share your story</span>
-            <h2 style={{ marginBottom: 8 }}>Leave a review</h2>
-            <p className="muted" style={{ marginBottom: 24 }}>
-              Travelled with The Next Horizon Trails? Your honest feedback helps fellow adventurers
-              plan with confidence.
-            </p>
+          <div id="leave-a-review" style={{ marginTop: 56 }}>
             <ReviewForm />
           </div>
         </section>
