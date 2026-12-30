@@ -451,11 +451,11 @@ export async function TripDetail(props: Props) {
           <section id="overview" aria-labelledby="h-overview">
             <span className="section-kicker">Overview</span>
             <h2 id="h-overview">Trip Overview of {trip.title}</h2>
-            <RichText data={trip.overview} />
+            <RichText data={trip.overview} currentPath={`${base.href}/${trip.slug}`} />
             {land?.routeOverview ? (
               <div className="route-overview-block">
                 <h3>{trip.title} Route Overview</h3>
-                <RichText data={land.routeOverview} />
+                <RichText data={land.routeOverview} currentPath={`${base.href}/${trip.slug}`} />
               </div>
             ) : null}
             <dl className="contact-list">
@@ -698,7 +698,7 @@ export async function TripDetail(props: Props) {
             <section id="preparation" aria-labelledby="h-prep">
               <span className="section-kicker">Get ready</span>
               <h2 id="h-prep">Preparation and packing</h2>
-              <RichText data={trek.preparation} />
+              <RichText data={trek.preparation} currentPath={`${base.href}/${trip.slug}`} />
               {trek.packingList?.length ? (
                 <div className="info-box" style={{ marginTop: 18 }}>
                   <h3>Packing list</h3>
@@ -716,7 +716,7 @@ export async function TripDetail(props: Props) {
             <section id="safety" aria-labelledby="h-safety">
               <span className="section-kicker">Stay well</span>
               <h2 id="h-safety">Safety at altitude</h2>
-              <RichText data={trek.safety} />
+              <RichText data={trek.safety} currentPath={`${base.href}/${trip.slug}`} />
             </section>
           ) : null}
 
@@ -724,7 +724,7 @@ export async function TripDetail(props: Props) {
             <section id="practical" aria-labelledby="h-practical">
               <span className="section-kicker">Good to know</span>
               <h2 id="h-practical">Practical information</h2>
-              <RichText data={tour.practicalInfo} />
+              <RichText data={tour.practicalInfo} currentPath={`${base.href}/${trip.slug}`} />
             </section>
           ) : null}
 

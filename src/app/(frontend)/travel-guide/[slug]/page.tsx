@@ -67,7 +67,7 @@ export default async function PostPage({ params }: Params) {
       </PageHero>
       <article className="section">
         <div className="wrap narrow prose">
-          <RichText data={post.content} />
+          <RichText data={post.content} currentPath={`/travel-guide/${post.slug}`} />
           {post.tags?.length ? (
             <p className="muted">Tags: {post.tags.map((t) => t.tag).join(', ')}</p>
           ) : null}

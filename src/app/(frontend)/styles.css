@@ -7867,7 +7867,9 @@ body:has(.compare-tray) .wa-float {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.16s ease, color 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 .mobile-accordion-header-btn.is-expanded .mobile-accordion-title {
   color: var(--forest2);
@@ -8738,7 +8740,9 @@ body {
   border: 1.5px solid var(--forest);
   display: inline-block;
   flex-shrink: 0;
-  transition: transform 0.18s ease, background 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease;
 }
 .group-plus-icon::before,
 .group-plus-icon::after {
@@ -8951,7 +8955,9 @@ body {
   background: #25d366;
   color: #ffffff;
   flex-shrink: 0;
-  transition: transform 0.16s ease, filter 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease;
 }
 .book-wa-icon-link:hover {
   transform: scale(1.06);
@@ -9074,7 +9080,6 @@ body {
     transition: none !important;
   }
 }
-
 
 /* ==========================================================================
    CMS-Controlled Website Templates & Content Formats (SiteSettings.designTemplate)
@@ -9728,7 +9733,9 @@ body:has(.tabs--nht) .header {
   color: #4b5c57;
   padding: 15px 2px;
   border-bottom: 3px solid transparent;
-  transition: color 0.16s ease, border-color 0.16s ease;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease;
   white-space: nowrap;
 }
 
@@ -9917,7 +9924,9 @@ body:has(.tabs--nht) .header {
   border-radius: 10px;
   overflow: hidden;
   padding: 10px;
-  transition: border-color 0.16s, box-shadow 0.16s;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
 }
 
 .related-card-nht:hover {
@@ -10684,7 +10693,10 @@ body:has(.tabs--nht) .header {
   background: #f9fbfb;
   border: 1px solid #d5dfe3;
   border-radius: 10px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background 0.16s ease;
 }
 
 .contact-form-card .input:focus,
@@ -10936,7 +10948,9 @@ body:has(.tabs--nht) .header {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 -4px 18px rgba(12, 53, 64, 0.24);
-  transition: background 0.16s ease, transform 0.16s ease;
+  transition:
+    background 0.16s ease,
+    transform 0.16s ease;
 }
 
 .msg-widget-tab:hover {
@@ -11322,7 +11336,6 @@ body:has(.tabs--nht) .header {
   }
 }
 
-
 /* ── Simple Page Header (Listing & Category Pages) ───────────────────── */
 .simple-page-header {
   background: #ffffff;
@@ -11629,7 +11642,10 @@ body:has(.tabs--nht) .header {
   color: #13313f;
   cursor: pointer;
   margin-bottom: 0;
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .form-card label:has(> input[type='checkbox']):hover {
   border-color: #1698b0;
@@ -11662,7 +11678,10 @@ body:has(.tabs--nht) .header {
   border: 0;
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(19, 78, 94, 0.26);
-  transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
 }
 .form-card button[type='submit']:hover,
 .form-card .btn-orange:hover {
@@ -11847,7 +11866,9 @@ body:has(.tabs--nht) .header {
   border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease;
 }
 .kbyg-toggle-all:hover {
   background: #e3f0f4;
@@ -12187,7 +12208,10 @@ body:has(.tabs--nht) .header {
   padding: 7px 14px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 .faq-filter-pill:hover {
   border-color: #1698b0;
@@ -12368,7 +12392,10 @@ body:has(.tabs--nht) .header {
   border: 1px solid #dce7ec;
   border-radius: 14px;
   box-shadow: 0 6px 20px rgba(14, 52, 68, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 .badge-pill::before {
   content: '';
@@ -12402,7 +12429,10 @@ body:has(.tabs--nht) .header {
   color: #0e4c5e;
   background: linear-gradient(135deg, #e5f3f7 0%, #d3eaf1 100%);
   border: 1px solid #bddde6;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 .badge-pill:hover .badge-abbr {
   background: linear-gradient(135deg, #134e5e 0%, #1698b0 100%);
@@ -12628,7 +12658,10 @@ body:has(.tabs--nht) .header {
   border-radius: 10px 10px 0 0;
   padding: 10px 20px 8px;
   margin-bottom: -1.5px;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
 }
 .std-pkg-tab.is-active {
   background: #ffffff;
@@ -12659,7 +12692,9 @@ body:has(.tabs--nht) .header {
   color: #466170;
   cursor: pointer;
   border-radius: 8px 8px 0 0;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
 }
 .dep-mode-tab.is-active {
   background: #ffffff;
@@ -12687,7 +12722,9 @@ body:has(.tabs--nht) .header {
   border-radius: 10px;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 .dep-group-row:hover {
   border-color: #1698b0;
@@ -12806,7 +12843,9 @@ body:has(.tabs--nht) .header {
   font-weight: 600;
   color: #102a3c;
   cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
 }
 .dual-cal-day:hover:not(:disabled) {
   background: #e2f1f5;
@@ -13022,7 +13061,9 @@ body:has(.tabs--nht) .header {
   border-radius: 12px;
   background: #f9fcfe;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 .pay-method-card.is-selected {
   border-color: #134e5e;
@@ -13494,7 +13535,11 @@ body:has(.tabs--nht) .header {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition:
+    transform 0.14s ease,
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
 }
 .review-star-btn:hover {
   transform: translateY(-2px) scale(1.06);
@@ -13527,7 +13572,10 @@ body:has(.tabs--nht) .header {
   font-size: 14.5px;
   padding: 12px 14px;
   outline: none;
-  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
 }
 .review-input::placeholder,
 .review-textarea::placeholder {
@@ -13593,7 +13641,10 @@ body:has(.tabs--nht) .header {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(16, 46, 40, 0.22);
-  transition: transform 0.14s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.14s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
 }
 .review-submit-btn:hover:not(:disabled) {
   background: #174139;
@@ -13633,7 +13684,9 @@ body:has(.tabs--nht) .header {
 .currency-switcher select {
   appearance: none;
   -webkit-appearance: none;
-  background: #f4f7f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23102e28' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  background: #f4f7f6
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23102e28' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 9px center;
   border: 1px solid #cbd6d2;
   border-radius: 4px;
   color: #102e28;
@@ -13643,7 +13696,9 @@ body:has(.tabs--nht) .header {
   padding: 6px 24px 6px 10px;
   cursor: pointer;
   line-height: 1.2;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 .currency-switcher select:hover,
 .currency-switcher select:focus {
@@ -13710,7 +13765,9 @@ body:has(.tabs--nht) .header {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 6px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 .seo-link-card strong {
   font-size: 15px;
@@ -13734,4 +13791,18 @@ body:has(.tabs--nht) .header {
   .seo-links-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Inline Contextual SEO Links Inside Paragraphs ─────────────────── */
+.rich a {
+  color: #134e5e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(19, 78, 94, 0.38);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.rich a:hover {
+  color: #0c3540;
+  text-decoration-color: #0c3540;
 }

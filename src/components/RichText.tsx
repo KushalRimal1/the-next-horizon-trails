@@ -1,12 +1,23 @@
 import { RichText as LexicalRichText } from '@payloadcms/richtext-lexical/react'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
+import { injectContextualLinks } from '@/lib/auto-links'
 import { safeRichText } from '@/lib/safe-rich-text'
 
-export function RichText({ data }: { data?: unknown }) {
+export function RichText({
+  data,
+  currentPath,
+  autoLink = true,
+}: {
+  data?: unknown
+  currentPath?: string
+  autoLink?: boolean
+}) {
   if (!data || typeof data !== 'object' || !('root' in (data as object))) return null
+  const safe = safeRichText(data)
+  const linked = autoLink ? injectContextualLinks(safe, currentPath) : safe
   return (
     <div className="rich">
-      <LexicalRichText data={safeRichText(data) as SerializedEditorState} disableContainer />
+      <LexicalRichText data={linked as SerializedEditorState} disableContainer />
     </div>
   )
 }
