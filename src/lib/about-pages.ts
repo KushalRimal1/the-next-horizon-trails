@@ -99,64 +99,35 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
       },
     ],
   },
-  alerts: {
-    slug: 'alerts',
-    title: 'Travel & Trail Alerts',
-    eyebrow: 'Live advisories',
-    intro:
-      'Current updates on Lukla flight operations, seasonal trail conditions, permit rules, and Himalayan weather advisories.',
-    sections: [
-      {
-        heading: 'Current Nepal Trekking Advisories',
-        cards: [
-          {
-            title: 'Lukla Flights (Ramechhap / Manthali Diversion)',
-            subtitle: 'Peak Spring & Autumn Seasons',
-            text: 'During peak trekking months (March–May & October–November), most Lukla flights operate from Manthali Airport (Ramechhap), a 4–5 hour drive from Kathmandu. Private transfers or helicopter upgrades are arranged automatically.',
-          },
-          {
-            title: 'TIMS & Restricted Area Permits',
-            subtitle: 'Mandatory Guide Rule',
-            text: 'Trekking in national parks and restricted regions (Manaslu, Upper Mustang, Nar Phu) requires a licensed guide and registered agency permit. NHT handles all permit paperwork prior to arrival.',
-          },
-          {
-            title: 'Weather & Pass Monitoring',
-            subtitle: 'Thorong La, Larkya La & Cho La',
-            text: 'Our operations desk monitors daily trail snow and wind reports across high passes and adjusts acclimatisation or buffer days proactively.',
-          },
-        ],
-      },
-    ],
-  },
   'how-to-book': {
     slug: 'how-to-book',
     title: 'How to Book a Trip with NHT',
     eyebrow: 'Simple booking process',
     intro:
-      'From initial inquiry to landing in Kathmandu—here is how booking a private or small-group journey with The Next Horizon works.',
+      'From choosing your route to landing in Kathmandu - reserve online with a 20% deposit and pay the remaining 80% on arrival in Nepal.',
     sections: [
       {
         heading: 'Four straightforward steps',
         cards: [
           {
             title: '1. Choose or customise your route',
-            subtitle: 'Private or Group',
-            text: 'Select a trek, tour, or helicopter trip—or tell us your dates, fitness level, and interests so we can tailor the itinerary.',
+            subtitle: 'Standard, Comfort or Luxury',
+            text: 'Select any trek, tour, or helicopter trip and choose your preferred tier, group size, and private departure date - or ask us to tailor the itinerary.',
           },
           {
-            title: '2. Receive your detailed quote',
-            subtitle: 'Within 24 hours',
-            text: 'We send a clear day-by-day plan, transparent pricing, inclusions/exclusions, and flight/hotel options with zero hidden fees.',
+            title: '2. Reserve online or request a quote',
+            subtitle: 'Reply within 24 hours',
+            text: 'Submit your booking request at /book for an instant NHT-YYYY-XXXX reference, or email info@thenexthorizontrails.com for a clear day-by-day plan with zero hidden fees.',
           },
           {
-            title: '3. Confirm with a deposit',
-            subtitle: 'Flexible & Protected',
-            text: 'Lock in your departure dates, permits, and domestic flights with a booking deposit. The remaining balance is payable upon arrival or before departure.',
+            title: '3. Confirm with a 20% deposit',
+            subtitle: 'SWIFT Bank Wire / Wise / Invoice',
+            text: 'Once we confirm availability, send your 20% deposit via International Bank Transfer (SWIFT to Sanima Bank Limited, Nepal), Wise, or our official PDF invoice. Your remaining 80% balance is payable on arrival in Kathmandu.',
           },
           {
             title: '4. Arrive in Kathmandu',
             subtitle: 'Airport pickup included',
-            text: 'We meet you at Tribhuvan International Airport, brief you with your guide, verify gear, and handle every detail from day one.',
+            text: 'We greet you at Tribhuvan International Airport, brief you with your licensed guide, finalize permits and domestic flights, and support you 24/7 via WhatsApp.',
           },
         ],
       },
@@ -177,43 +148,6 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
           'Zero single-use plastic bottle policy—promoting safe water purification and reusable bottles along the trail.',
           'Supporting locally owned family teahouses, homestays, and conservation initiatives across rural Nepal.',
           'Leave No Trace practices: all non-biodegradable expedition waste is carried back to Kathmandu.',
-        ],
-      },
-    ],
-  },
-  'legal-documents': {
-    slug: 'legal-documents',
-    title: 'Legal Documents',
-    eyebrow: 'Licensing & registration',
-    intro:
-      'The Next Horizon operates as a fully licensed, government-registered trekking and tour operator in Nepal.',
-    sections: [
-      {
-        heading: 'Official Registrations & Affiliations',
-        body: [
-          'Travelling with a licensed local agency ensures your permits, domestic flights, and high-altitude rescue coordination are legally protected.',
-        ],
-        cards: [
-          {
-            title: 'Ministry of Culture, Tourism & Civil Aviation',
-            subtitle: 'Department of Tourism, Nepal',
-            text: 'Licensed to operate trekking, mountaineering, and cultural tour packages across Nepal.',
-          },
-          {
-            title: 'TAAN Member',
-            subtitle: 'Trekking Agencies’ Association of Nepal',
-            text: 'Active member adhering to national trekking safety and ethical employment standards.',
-          },
-          {
-            title: 'NMA Affiliated',
-            subtitle: 'Nepal Mountaineering Association',
-            text: 'Authorised to arrange trekking peak permits (Island Peak, Mera Peak, Lobuche, Pisang) and climbing guides.',
-          },
-          {
-            title: 'Office of the Company Registrar & Tax Clearance',
-            subtitle: 'Government of Nepal',
-            text: 'Registered private limited company with up-to-date VAT/PAN compliance and commercial liability.',
-          },
         ],
       },
     ],
