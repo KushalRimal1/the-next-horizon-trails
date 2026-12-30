@@ -101,7 +101,7 @@ export function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
               We publish only genuine traveller reviews after guests share feedback and agree to
               publication. Have you recently travelled with us?
             </p>
-            <Link href="/contact#inquiry-form" className="btn btn-outline">
+            <Link href="/about/reviews#leave-a-review" className="btn btn-outline">
               Share your experience
             </Link>
           </div>
