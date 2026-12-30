@@ -37,7 +37,7 @@ export default async function BookPage({ searchParams }: { searchParams: SearchP
     .sort((a, b) => a.title.localeCompare(b.title))
 
   const notifyEmail =
-    settings.contact?.email || process.env.INQUIRY_NOTIFY_EMAIL || 'kushalprimal@gmail.com'
+    settings.contact?.email || process.env.INQUIRY_NOTIFY_EMAIL || 'info@thenexthorizontrails.com'
 
   return (
     <>

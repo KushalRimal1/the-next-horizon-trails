@@ -24,7 +24,7 @@ export async function resolveNotifyEmail(): Promise<string> {
       : null) ||
     process.env.INQUIRY_NOTIFY_EMAIL ||
     settings.contact?.email ||
-    'kushalprimal@gmail.com'
+    'info@thenexthorizontrails.com'
   )
 }
 
