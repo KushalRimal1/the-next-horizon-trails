@@ -1019,7 +1019,7 @@ export async function TripDetail(props: Props) {
                   </p>
                   {item.priceFrom != null ? (
                     <strong className="related-card-price">
-                      US {formatPrice(item.priceFrom, item.currency ?? undefined)}
+                      <MoneyText amountUsd={item.priceFrom} showCode />
                     </strong>
                   ) : null}
                 </div>
@@ -1028,6 +1028,39 @@ export async function TripDetail(props: Props) {
           </div>
         </section>
       ) : null}
+
+      <section className="wrap section seo-links-section" aria-label="Helpful planning guides">
+        <div className="seo-links-head">
+          <span className="section-kicker">Plan further</span>
+          <h2>Essential Nepal guides &amp; resources</h2>
+        </div>
+        <div className="seo-links-grid">
+          <Link href="/travel-guide/choosing-a-trek-in-nepal" className="seo-link-card">
+            <strong>Choosing the Right Nepal Trek</strong>
+            <span>Compare routes, seasons, difficulty &amp; crowds →</span>
+          </Link>
+          <Link href="/travel-guide/altitude-sickness-explained" className="seo-link-card">
+            <strong>Altitude &amp; Acclimatization Guide</strong>
+            <span>How we pace high-altitude climbs safely →</span>
+          </Link>
+          <Link href="/travel-guide/what-to-pack-for-a-teahouse-trek" className="seo-link-card">
+            <strong>Teahouse Packing Checklist</strong>
+            <span>Exact gear list for Himalayan trails →</span>
+          </Link>
+          <Link href="/about/how-to-book" className="seo-link-card">
+            <strong>How to Book (20% Deposit)</strong>
+            <span>Simple reservation &amp; arrival balance flow →</span>
+          </Link>
+          <Link href="/about/our-team" className="seo-link-card">
+            <strong>Meet Our Local Team</strong>
+            <span>25+ years of Khumbu &amp; Himalayan experience →</span>
+          </Link>
+          <Link href="/about/reviews" className="seo-link-card">
+            <strong>Traveller Reviews</strong>
+            <span>Read verified stories or share your journey →</span>
+          </Link>
+        </div>
+      </section>
 
       <ContactBand
         heading={`Ready for the ${trip.title}?`}

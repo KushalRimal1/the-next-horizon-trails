@@ -13685,3 +13685,53 @@ body:has(.tabs--nht) .header {
 .review-live-preview {
   border-radius: 4px !important;
 }
+
+/* ── Internal SEO Links Grid on Package Pages ──────────────────────── */
+.seo-links-section {
+  border-top: 1px solid var(--line);
+}
+.seo-links-head {
+  margin-bottom: 20px;
+}
+.seo-links-head h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  margin: 6px 0 0;
+  color: #102e28;
+}
+.seo-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.seo-link-card {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.seo-link-card strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #102e28;
+}
+.seo-link-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.seo-link-card:hover {
+  border-color: #102e28;
+  background: #f4f8f7;
+}
+@media (max-width: 900px) {
+  .seo-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .seo-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
