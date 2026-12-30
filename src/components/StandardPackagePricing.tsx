@@ -116,7 +116,7 @@ export function StandardPackagePricing({
   const privateUnitPrice = rateForPax(tierBase, pax)
   const privateTotal = privateUnitPrice * pax
 
-  const bookHref = `/contact?trip=${encodeURIComponent(`${title} (${tierMeta.label} Private · ${formatIso(privateDate)} · ${pax} pax)`)}#inquiry-form`
+  const bookHref = `/book?trip=${encodeURIComponent(title)}&tier=${encodeURIComponent(tierMeta.label)}&date=${encodeURIComponent(formatIso(privateDate))}&pax=${pax}`
 
   if (!hasPrice && !customTiers?.length) return null
 
@@ -282,7 +282,7 @@ export function StandardPackagePricing({
                   </strong>
                 </div>
                 <a href={bookHref} className="dep-book-btn dep-book-btn--inline">
-                  Inquire Private Trip →
+                  Book &amp; Reserve (20% Deposit) →
                 </a>
               </div>
             </div>
