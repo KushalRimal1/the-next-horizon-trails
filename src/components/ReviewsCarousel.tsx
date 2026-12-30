@@ -17,9 +17,6 @@ export function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
           <div>
             <span className="section-kicker">Verified experiences</span>
             <h2 id="home-reviews-heading">Traveler Reviews</h2>
-            <p>
-              Honest feedback from real travellers managed directly through our admin panel.
-            </p>
           </div>
           {reviews.length > 0 ? (
             <div className="reviews-summary-pill">
