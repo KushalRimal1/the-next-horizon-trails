@@ -196,14 +196,26 @@ export const pricingGroup: Field = {
         {
           name: 'maxPeople',
           type: 'number',
-          required: true,
           min: 1,
-          validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
-            typeof value === 'number' && value >= Number(siblingData.minPeople || 1)
+          admin: {
+            description: 'Leave blank for open-ended groups (e.g. 11+ people).',
+          },
+          validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) => {
+            if (value == null || value === '') return true
+            return typeof value === 'number' && value >= Number(siblingData.minPeople || 1)
               ? true
-              : 'Maximum must be at least the minimum.',
+              : 'Maximum must be at least the minimum.'
+          },
         },
-        { name: 'price', type: 'number', required: true, min: 0 },
+        {
+          name: 'price',
+          type: 'number',
+          required: true,
+          min: 0,
+          admin: {
+            description: 'Enter 0 to display "Custom quote".',
+          },
+        },
       ],
     },
     {
