@@ -152,9 +152,49 @@ export function Footer({
                   WhatsApp: +{c.whatsapp.replace(/\D/g, '')}
                 </a>
               ) : null}
-              {settings.social?.map((s) => (
-                <a key={s.id} href={s.url} rel="noopener me" target="_blank">
-                  {s.platform.charAt(0).toUpperCase() + s.platform.slice(1)}
+              {(settings.social?.length
+                ? settings.social
+                : [
+                    {
+                      id: 'fb',
+                      platform: 'facebook',
+                      url: 'https://www.facebook.com/profile.php?id=61598474211256',
+                    },
+                    {
+                      id: 'ig',
+                      platform: 'instagram',
+                      url: 'https://www.instagram.com/thenexthorizontrails/',
+                    },
+                    {
+                      id: 'tt',
+                      platform: 'tiktok',
+                      url: 'https://www.tiktok.com/@thenexthorizontrails',
+                    },
+                  ]
+              ).map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  rel="noopener me"
+                  target="_blank"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+                >
+                  {s.platform === 'facebook' ? (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
+                    </svg>
+                  ) : s.platform === 'instagram' ? (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  ) : s.platform === 'tiktok' ? (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
+                    </svg>
+                  ) : null}
+                  <span>{s.platform.charAt(0).toUpperCase() + s.platform.slice(1)}</span>
                 </a>
               ))}
               {c?.isPlaceholder ? (
