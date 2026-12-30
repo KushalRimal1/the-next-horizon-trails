@@ -41,10 +41,11 @@ export function LightboxGallery({ images, title }: { images: GalleryImage[]; tit
 
   if (!images.length) return null
   const current = index !== null ? images[index] : null
+  const rem = images.length > 3 ? (images.length - 3) % 3 : 0
 
   return (
     <>
-      <div className="gallery gallery--interactive">
+      <div className="gallery gallery--interactive" data-count={images.length} data-rem={rem}>
         {images.map((image, imageIndex) => (
           <button
             type="button"

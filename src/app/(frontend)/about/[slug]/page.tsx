@@ -154,7 +154,7 @@ export default async function AboutSubpageRoute({ params }: Params) {
             ) : null}
 
             {section.cards?.length ? (
-              <div className="trip-grid">
+              <div className="trip-grid" data-count={section.cards.length}>
                 {section.cards.map((card) =>
                   card.slug ? (
                     <Link
