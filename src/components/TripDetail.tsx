@@ -786,7 +786,9 @@ export async function TripDetail(props: Props) {
                     <li key={tier.label}>
                       <span>{tier.label}</span>
                       <strong>
-                        ${tier.price.toLocaleString('en-US')} / {trip.pricing?.basis || 'person'}
+                        {tier.price <= 0
+                          ? 'Custom quote'
+                          : `$${tier.price.toLocaleString('en-US')} / ${trip.pricing?.basis || 'person'}`}
                       </strong>
                     </li>
                   ))}

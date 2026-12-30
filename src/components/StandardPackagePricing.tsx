@@ -161,7 +161,9 @@ export function StandardPackagePricing({
                 <span className="std-pkg-pax">{row.label}</span>
                 <span className="std-pkg-dots" aria-hidden="true" />
                 <strong className="std-pkg-price">
-                  ${row.price.toLocaleString('en-US')} / person
+                  {row.price <= 0
+                    ? 'Custom quote'
+                    : `$${row.price.toLocaleString('en-US')} / person`}
                 </strong>
               </li>
             ))}
