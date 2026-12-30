@@ -26,9 +26,13 @@ export async function buildMetadata({
 }): Promise<Metadata> {
   const preview = await isPreview()
   const t = seo?.metaTitle || title
-  const d = stripBoldMarkers(seo?.metaDescription || description || undefined)
+  const rawD = stripBoldMarkers(seo?.metaDescription || description || undefined)
+  const d =
+    rawD && rawD.length > 160
+      ? `${rawD.slice(0, 157).replace(/\s+\S*$/, '').trim()}...`
+      : rawD
   const img = (typeof seo?.ogImage === 'object' && seo?.ogImage) || (typeof image === 'object' && image) || null
-  const ogUrl = img ? (img.sizes?.og?.url || img.url) : undefined
+  const ogUrl = img ? (img.sizes?.og?.url || img.url) : '/contact-himalaya.webp'
   return {
     title: t,
     description: d,

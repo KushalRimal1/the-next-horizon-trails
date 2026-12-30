@@ -61,11 +61,32 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const about = await getAbout()
   const person = getAllTeamMembers(about).find((m) => m.slug === member)
   if (!person) return {}
-  return buildMetadata({
+  const cleanBio = person.text.replace(/\s+/g, ' ').trim()
+  const shortDesc =
+    cleanBio.length > 158 ? `${cleanBio.slice(0, 155).replace(/\s+\S*$/, '')}...` : cleanBio
+  const meta = await buildMetadata({
     title: `${person.title} - ${person.subtitle ?? 'Our Team'}`,
-    description: person.text,
+    description: shortDesc,
     path: `/about/our-team/${person.slug}`,
   })
+  if (person.image) {
+    const absImg = person.image.startsWith('http')
+      ? person.image
+      : `https://www.thenexthorizontrails.com${person.image.split('?')[0]}`
+    return {
+      ...meta,
+      openGraph: {
+        ...meta.openGraph,
+        images: [{ url: absImg, alt: person.title }],
+      },
+      twitter: {
+        ...meta.twitter,
+        card: 'summary_large_image',
+        images: [absImg],
+      },
+    }
+  }
+  return meta
 }
 
 export default async function TeamMemberProfilePage({ params }: Params) {
