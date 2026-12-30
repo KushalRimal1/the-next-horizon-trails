@@ -39,7 +39,7 @@ export function ContactBand({
   return (
     <section className="contact-band" aria-label={heading ?? 'Contact us'}>
       <div className="band-media">
-        <img src="/footer-mountain-bg.webp" alt="" />
+        <img src="/footer-mountain-bg.webp" alt="Himalayan mountain landscape in Nepal" />
       </div>
       <div className="wrap story-inner">
         <div>
