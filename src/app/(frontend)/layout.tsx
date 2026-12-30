@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
 import { MessageWidget } from '@/components/MessageWidget'
@@ -81,6 +82,20 @@ export default async function FrontendLayout({ children }: { children: React.Rea
             <MessageWidget whatsapp={c?.whatsapp} companyName={settings.companyName} />
           </SavedTripsProvider>
         </CurrencyProvider>
+        {!preview ? (
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=G-MVZGL339Y9"
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-MVZGL339Y9');`}
+            </Script>
+          </>
+        ) : null}
         <JsonLd
           data={{
             '@context': 'https://schema.org',
