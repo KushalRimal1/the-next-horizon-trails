@@ -46,10 +46,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about/reviews',
     '/about/why-nht',
     '/contact',
+    '/book',
     '/find-a-trip',
   ]
     .filter((p) => !hidden.has(p))
     .map((p) => ({ url: `${base}${p}`, changeFrequency: 'weekly', priority: p === '/' ? 1 : 0.8 }))
+
+  // Individual team member profile pages (/about/our-team/<slug>)
+  const slugifyName = (name: string) =>
+    name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+  for (const leader of about.coFounders ?? []) {
+    if (!leader?.name) continue
+    const path = `/about/our-team/${slugifyName(leader.name)}`
+    if (hidden.has(path)) continue
+    entries.push({
+      url: `${base}${path}`,
+      lastModified: about.updatedAt || undefined,
+      changeFrequency: 'monthly',
+      priority: 0.65,
+    })
+  }
 
   for (const category of categories) {
     if (category.seo?.noIndex) continue
