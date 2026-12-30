@@ -13,7 +13,11 @@ async function safeRevalidate(paths: string[], layout = false) {
   ;(globalThis as unknown as { __tnhClearDataCache?: () => void }).__tnhClearDataCache?.()
   try {
     const { revalidatePath } = await import('next/cache')
-    for (const p of new Set(paths)) layout ? revalidatePath(p, 'layout') : revalidatePath(p)
+    for (const p of new Set(paths)) {
+      if (layout) revalidatePath(p, 'layout')
+      else if (p.includes('[')) revalidatePath(p, 'page')
+      else revalidatePath(p)
+    }
   } catch {
     // Not running inside Next.js (e.g. CLI scripts). Nothing to refresh.
   }

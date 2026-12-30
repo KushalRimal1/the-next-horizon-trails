@@ -52,8 +52,8 @@ function getCached<T>(key: string): T | undefined {
   return entry.data as T
 }
 
-function setCached<T>(key: string, data: T, ttlMs = 900_000): T {
-  memoryCache.set(key, { data, expires: Date.now() + ttlMs })
+function setCached<T>(key: string, data: T, ttlMs = 10_000): T {
+  memoryCache.set(key, { data, expires: Date.now() + Math.min(ttlMs, 10_000) })
   return data
 }
 

@@ -14,6 +14,7 @@ export const AboutPage: GlobalConfig = {
       revalidatePaths([
         '/about',
         '/about/our-team',
+        '/about/our-team/[member]',
         '/about/alerts',
         '/about/how-to-book',
         '/about/sustainable-tourism',
