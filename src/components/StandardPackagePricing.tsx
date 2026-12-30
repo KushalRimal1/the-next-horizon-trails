@@ -113,10 +113,39 @@ export function StandardPackagePricing({
 
   const leftMonth = new Date(today.getFullYear(), today.getMonth() + calOffset, 1)
   const rightMonth = new Date(today.getFullYear(), today.getMonth() + calOffset + 1, 1)
-  const privateUnitPrice = rateForPax(tierBase, pax)
-  const privateTotal = privateUnitPrice * pax
 
-  const bookHref = `/book?trip=${encodeURIComponent(title)}&tier=${encodeURIComponent(tierMeta.label)}&date=${encodeURIComponent(formatIso(privateDate))}&pax=${pax}`
+  // Match exact CMS group price tier for Standard when configured
+  const matchedCustom =
+    activeTier === 'standard' && customTiers?.length
+      ? customTiers.find((t) => {
+          const min = t.minPeople ?? 1
+          const max = t.maxPeople ?? Infinity
+          return pax >= min && pax <= max
+        })
+      : undefined
+  const matchedPrice =
+    matchedCustom != null
+      ? typeof matchedCustom.pricePerPerson === 'number'
+        ? matchedCustom.pricePerPerson
+        : matchedCustom.price
+      : undefined
+  const isCustomQuote =
+    pax > 10 &&
+    (matchedPrice === 0 ||
+      matchedPrice === null ||
+      (activeTier === 'standard' &&
+        customTiers?.some((t) => (t.minPeople ?? 0) >= 11 && (t.pricePerPerson ?? t.price ?? 0) <= 0)))
+
+  const privateUnitPrice =
+    typeof matchedPrice === 'number' && matchedPrice > 0
+      ? Math.round(matchedPrice)
+      : rateForPax(tierBase, pax)
+  const privateTotal = privateUnitPrice * pax
+  const paxDisplay = pax > 10 ? '11+' : String(pax)
+
+  const bookHref = isCustomQuote
+    ? `/contact?trip=${encodeURIComponent(title)}#inquiry-form`
+    : `/book?trip=${encodeURIComponent(title)}&tier=${encodeURIComponent(tierMeta.label)}&date=${encodeURIComponent(formatIso(privateDate))}&pax=${pax}`
 
   if (!hasPrice && !customTiers?.length) return null
 
@@ -262,11 +291,12 @@ export function StandardPackagePricing({
                     >
                       −
                     </button>
-                    <strong>{pax}</strong>
+                    <strong>{paxDisplay}</strong>
                     <button
                       type="button"
-                      onClick={() => setPax((p) => Math.min(25, p + 1))}
+                      onClick={() => setPax((p) => Math.min(11, p + 1))}
                       aria-label="Increase participants"
+                      disabled={pax >= 11}
                     >
                       +
                     </button>
@@ -277,14 +307,20 @@ export function StandardPackagePricing({
               <div className="dep-total-row">
                 <div>
                   <small>
-                    Selected: {formatShortDate(privateDate)} · ${privateUnitPrice.toLocaleString('en-US')} × {pax}
+                    {isCustomQuote
+                      ? `Selected: ${formatShortDate(privateDate)} · 11+ participants`
+                      : `Selected: ${formatShortDate(privateDate)} · $${privateUnitPrice.toLocaleString('en-US')} × ${paxDisplay}`}
                   </small>
                   <strong className="dep-total-price">
-                    US ${privateTotal.toLocaleString('en-US')}
+                    {isCustomQuote
+                      ? 'Custom quote'
+                      : `US $${privateTotal.toLocaleString('en-US')}`}
                   </strong>
                 </div>
                 <a href={bookHref} className="dep-book-btn dep-book-btn--inline">
-                  Book &amp; Reserve (20% Deposit) →
+                  {isCustomQuote
+                    ? 'Request Custom Quote →'
+                    : 'Book & Reserve (20% Deposit) →'}
                 </a>
               </div>
             </div>
