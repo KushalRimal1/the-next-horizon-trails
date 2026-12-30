@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { FormattedText } from './FormattedText'
 import type { Faq } from '@/payload-types'
 
 export function HomeFaqAccordion({ faqs }: { faqs: Faq[] }) {
@@ -25,7 +26,9 @@ export function HomeFaqAccordion({ faqs }: { faqs: Faq[] }) {
             </button>
             {isOpen ? (
               <div className="home-faq-panel">
-                <p>{faq.answer}</p>
+                <p style={{ whiteSpace: 'pre-line' }}>
+                  <FormattedText text={faq.answer} />
+                </p>
               </div>
             ) : null}
           </div>

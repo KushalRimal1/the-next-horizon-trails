@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ContactBand } from './Bands'
 import { DepartureDates } from './DepartureDates'
 import { ElevationProfile } from './ElevationProfile'
+import { FormattedText } from './FormattedText'
 import { StickyMobileBar } from './StickyMobileBar'
 import { Img, PhotoCredit } from './Img'
 import { InquiryForm } from './InquiryForm'
@@ -673,10 +674,12 @@ export async function TripDetail(props: Props) {
                       <span className="kbyg-chevron" aria-hidden="true">⌄</span>
                     </summary>
                     <div className="kbyg-body">
-                      <p style={{ whiteSpace: 'pre-line' }}>{item.description}</p>
+                      <p style={{ whiteSpace: 'pre-line' }}>
+                        <FormattedText text={item.description} />
+                      </p>
                       {item.tip ? (
                         <p className="useful-info-tip">
-                          <strong>Tip:</strong> {item.tip}
+                          <strong>Tip:</strong> <FormattedText text={item.tip} />
                         </p>
                       ) : null}
                     </div>

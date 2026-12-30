@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { FormattedText } from './FormattedText'
 import { Img } from './Img'
 import { formatAltitude } from '@/lib/format'
 import type { Media } from '@/payload-types'
@@ -172,7 +173,11 @@ export function ItineraryView({
 
                 <div className={`day day-accordion-panel day-accordion-panel--stacked${isOpen ? '' : ' is-collapsed'}`}>
                   <div className="day-body">
-                    {day.description ? <p>{day.description}</p> : null}
+                    {day.description ? (
+                      <p style={{ whiteSpace: 'pre-line' }}>
+                        <FormattedText text={day.description} />
+                      </p>
+                    ) : null}
                     {facts.length ? (
                       <ul className="day-facts day-facts--bar">
                         {facts.map((f) => (

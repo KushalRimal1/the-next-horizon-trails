@@ -1,4 +1,5 @@
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
+import { FormattedText } from './FormattedText'
 import { Img, PhotoCredit } from './Img'
 import type { Media } from '@/payload-types'
 
@@ -29,7 +30,11 @@ export function PageHero({
           {crumbs ? <Breadcrumbs items={crumbs} /> : null}
           {eyebrow ? <p className="eyebrow" style={{ marginTop: 18 }}>{eyebrow}</p> : null}
           <h1>{title}</h1>
-          {intro ? <p className="lead">{intro}</p> : null}
+          {intro ? (
+            <p className="lead">
+              <FormattedText text={intro} />
+            </p>
+          ) : null}
           {children}
         </div>
       </div>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactBand } from '@/components/Bands'
+import { FormattedText } from '@/components/FormattedText'
 import { SimplePageHeader } from '@/components/SimplePageHeader'
 import { ABOUT_SUBPAGES } from '@/lib/about-pages'
 import { getAbout } from '@/lib/data'
@@ -97,7 +98,9 @@ export default async function TeamMemberProfilePage({ params }: Params) {
               <span className="team-role-pill">{person.subtitle}</span>
             ) : null}
             <h2>{person.title}</h2>
-            <p style={{ whiteSpace: 'pre-line' }}>{person.text}</p>
+            <p style={{ whiteSpace: 'pre-line' }}>
+              <FormattedText text={person.text} />
+            </p>
 
             <div className="member-detail-actions">
               <Link href="/about/our-team" className="text-link">

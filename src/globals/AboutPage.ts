@@ -44,7 +44,13 @@ export const AboutPage: GlobalConfig = {
       type: 'array',
       fields: [
         { name: 'title', type: 'text', required: true, localized: true },
-        { name: 'text', type: 'textarea', required: true, localized: true },
+        {
+          name: 'text',
+          type: 'textarea',
+          required: true,
+          localized: true,
+          admin: { description: 'Tip: Wrap words in **text** to make them bold.' },
+        },
       ],
     },
     {
@@ -59,7 +65,13 @@ export const AboutPage: GlobalConfig = {
       fields: [
         { name: 'name', type: 'text', required: true },
         { name: 'role', type: 'text', defaultValue: 'Co-Founder', localized: true },
-        { name: 'bio', type: 'textarea', required: true, localized: true },
+        {
+          name: 'bio',
+          type: 'textarea',
+          required: true,
+          localized: true,
+          admin: { description: 'Tip: Wrap words in **text** to make them bold.' },
+        },
         { name: 'photo', type: 'upload', relationTo: 'media' },
         {
           name: 'photoUrl',
@@ -76,7 +88,13 @@ export const AboutPage: GlobalConfig = {
       fields: [
         { name: 'title', type: 'text', required: true, localized: true },
         { name: 'subtitle', type: 'text', localized: true },
-        { name: 'text', type: 'textarea', required: true, localized: true },
+        {
+          name: 'text',
+          type: 'textarea',
+          required: true,
+          localized: true,
+          admin: { description: 'Tip: Wrap words in **text** to make them bold.' },
+        },
         { name: 'photo', type: 'upload', relationTo: 'media' },
       ],
     },
@@ -128,7 +146,13 @@ export const AboutPage: GlobalConfig = {
               fields: [
                 { name: 'title', type: 'text', required: true, localized: true },
                 { name: 'subtitle', type: 'text', localized: true },
-                { name: 'text', type: 'textarea', required: true, localized: true },
+                {
+          name: 'text',
+          type: 'textarea',
+          required: true,
+          localized: true,
+          admin: { description: 'Tip: Wrap words in **text** to make them bold.' },
+        },
               ],
             },
           ],

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactBand } from '@/components/Bands'
+import { FormattedText } from '@/components/FormattedText'
 import { PageHero } from '@/components/PageHero'
 import { ABOUT_SUBPAGES, ABOUT_SUBPAGE_SLUGS, type AboutSubpage } from '@/lib/about-pages'
 import { getAbout, getApprovedReviews } from '@/lib/data'
@@ -159,7 +160,7 @@ export default async function AboutSubpageRoute({ params }: Params) {
               <div className="narrow" style={{ marginBottom: section.cards || section.bullets ? 28 : 0 }}>
                 {section.body.map((paragraph, i) => (
                   <p key={i} style={{ marginBottom: 14, lineHeight: 1.75 }}>
-                    {paragraph}
+                    <FormattedText text={paragraph} />
                   </p>
                 ))}
               </div>
@@ -169,7 +170,7 @@ export default async function AboutSubpageRoute({ params }: Params) {
               <ul className="ticks narrow" style={{ display: 'grid', gap: 12 }}>
                 {section.bullets.map((bullet) => (
                   <li key={bullet} style={{ fontSize: 15.5, lineHeight: 1.65 }}>
-                    {bullet}
+                    <FormattedText text={bullet} />
                   </li>
                 ))}
               </ul>
@@ -224,7 +225,9 @@ export default async function AboutSubpageRoute({ params }: Params) {
                           </span>
                         ) : null}
                         <h3>{card.title}</h3>
-                        <p>{card.text}</p>
+                        <p>
+                          <FormattedText text={card.text} />
+                        </p>
                       </div>
                     </div>
                   ),

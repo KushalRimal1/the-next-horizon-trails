@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ContactBand } from '@/components/Bands'
+import { FormattedText } from '@/components/FormattedText'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
 import { getAbout, getHomepage } from '@/lib/data'
@@ -37,7 +38,9 @@ export default async function AboutPage() {
       {a.mission ? (
         <section className="wrap section narrow">
           <h2>Our mission</h2>
-          <p>{a.mission}</p>
+          <p style={{ whiteSpace: 'pre-line' }}>
+            <FormattedText text={a.mission} />
+          </p>
         </section>
       ) : null}
       {a.values?.length ? (
@@ -53,7 +56,9 @@ export default async function AboutPage() {
               {a.values.map((v) => (
                 <div className="info-box" key={v.id}>
                   <h3>{v.title}</h3>
-                  <p>{v.text}</p>
+                  <p style={{ whiteSpace: 'pre-line' }}>
+                    <FormattedText text={v.text} />
+                  </p>
                 </div>
               ))}
             </div>
@@ -84,7 +89,11 @@ export default async function AboutPage() {
                 ) : null}
                 <h3>{m.role}</h3>
                 <p style={{ fontWeight: 700 }}>{m.name}</p>
-                {m.bio ? <p className="sub">{m.bio}</p> : null}
+                {m.bio ? (
+                  <p className="sub" style={{ whiteSpace: 'pre-line' }}>
+                    <FormattedText text={m.bio} />
+                  </p>
+                ) : null}
               </div>
             ))}
           </div>

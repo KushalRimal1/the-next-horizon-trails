@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { Media } from '@/payload-types'
 import { absoluteUrl } from './format'
 import { isPreview } from './data'
+import { stripBoldMarkers } from '@/components/FormattedText'
 
 type Seo = {
   metaTitle?: string | null
@@ -25,7 +26,7 @@ export async function buildMetadata({
 }): Promise<Metadata> {
   const preview = await isPreview()
   const t = seo?.metaTitle || title
-  const d = seo?.metaDescription || description || undefined
+  const d = stripBoldMarkers(seo?.metaDescription || description || undefined)
   const img = (typeof seo?.ogImage === 'object' && seo?.ogImage) || (typeof image === 'object' && image) || null
   const ogUrl = img ? (img.sizes?.og?.url || img.url) : undefined
   return {
