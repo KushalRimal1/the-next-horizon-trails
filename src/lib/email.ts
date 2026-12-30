@@ -16,14 +16,16 @@ type NotificationPayload = {
   formFields?: Record<string, string>
 }
 
+const cleanEnv = (v?: string) => (v ?? '').replace(/[\r\n]+/g, ' ').trim()
+
 export async function resolveNotifyEmail(): Promise<string> {
   const settings = await getSettings()
   return (
     (settings.contact?.email && !settings.contact.isPlaceholder
-      ? settings.contact.email
+      ? settings.contact.email.trim()
       : null) ||
-    process.env.INQUIRY_NOTIFY_EMAIL ||
-    settings.contact?.email ||
+    cleanEnv(process.env.INQUIRY_NOTIFY_EMAIL) ||
+    settings.contact?.email?.trim() ||
     'info@thenexthorizontrails.com'
   )
 }
@@ -59,16 +61,18 @@ export async function sendNotificationEmail(
     }
   }
 
-  if (process.env.RESEND_API_KEY) {
+  const resendKey = cleanEnv(process.env.RESEND_API_KEY)
+  if (resendKey) {
     try {
+      const envFrom = cleanEnv(process.env.EMAIL_FROM_ADDRESS)
       const fromAddress =
-        process.env.EMAIL_FROM_ADDRESS && !/@gmail\.com\b/i.test(process.env.EMAIL_FROM_ADDRESS)
-          ? process.env.EMAIL_FROM_ADDRESS
-          : 'The Next Horizon <onboarding@resend.dev>'
+        envFrom && !/@gmail\.com\b/i.test(envFrom)
+          ? envFrom
+          : 'The Next Horizon Trails <info@thenexthorizontrails.com>'
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          Authorization: `Bearer ${resendKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({

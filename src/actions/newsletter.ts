@@ -93,24 +93,28 @@ export async function subscribeToNewsletter(
       })
     }
 
-    await sendNotificationEmail(payload, {
-      subject: `New newsletter subscriber – ${subscriberName || email}`,
-      text: [
-        `New newsletter signup on The Next Horizon Trails:`,
-        `Name: ${subscriberName || '-'}`,
-        `Email: ${email}`,
-        `Source: ${source}`,
-        `Page: ${sourcePage || '-'}`,
-      ].join('\n'),
-      replyTo: email,
-      senderName: subscriberName || email,
-      formFields: {
-        name: subscriberName || '-',
-        email,
-        source,
-        page: sourcePage || '-',
-      },
-    })
+    try {
+      await sendNotificationEmail(payload, {
+        subject: `New newsletter subscriber – ${subscriberName || email}`,
+        text: [
+          `New newsletter signup on The Next Horizon Trails:`,
+          `Name: ${subscriberName || '-'}`,
+          `Email: ${email}`,
+          `Source: ${source}`,
+          `Page: ${sourcePage || '-'}`,
+        ].join('\n'),
+        replyTo: email,
+        senderName: subscriberName || email,
+        formFields: {
+          name: subscriberName || '-',
+          email,
+          source,
+          page: sourcePage || '-',
+        },
+      })
+    } catch (emailErr) {
+      console.error('Newsletter email notification failed (subscriber saved in DB)', emailErr)
+    }
 
     return {
       status: 'success',

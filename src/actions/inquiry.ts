@@ -129,20 +129,24 @@ export async function submitInquiry(_prev: InquiryState, fd: FormData): Promise<
       values.message,
     ].join('\n')
 
-    await sendNotificationEmail(payload, {
-      subject: emailSubject,
-      text: emailText,
-      replyTo: values.email,
-      senderName: values.name,
-      formFields: {
-        phone: values.phone || '-',
-        country: values.country || '-',
-        trip: values.tripInterest || 'General',
-        dates: `${values.startDate || '?'} to ${values.endDate || '?'}${values.flexibleDates ? ' (flexible)' : ''}`,
-        groupSize: values.groupSize || '-',
-        message: values.message,
-      },
-    })
+    try {
+      await sendNotificationEmail(payload, {
+        subject: emailSubject,
+        text: emailText,
+        replyTo: values.email,
+        senderName: values.name,
+        formFields: {
+          phone: values.phone || '-',
+          country: values.country || '-',
+          trip: values.tripInterest || 'General',
+          dates: `${values.startDate || '?'} to ${values.endDate || '?'}${values.flexibleDates ? ' (flexible)' : ''}`,
+          groupSize: values.groupSize || '-',
+          message: values.message,
+        },
+      })
+    } catch (emailErr) {
+      console.error('Inquiry email notification failed (inquiry saved in DB)', emailErr)
+    }
 
     return {
       status: 'success',
@@ -225,16 +229,20 @@ export async function submitChatMessage(input: {
       message,
     ].join('\n')
 
-    await sendNotificationEmail(payload, {
-      subject: emailSubject,
-      text: emailText,
-      replyTo: email,
-      senderName: name,
-      formFields: {
-        source: `Chatbot (${sourcePage})`,
-        message,
-      },
-    })
+    try {
+      await sendNotificationEmail(payload, {
+        subject: emailSubject,
+        text: emailText,
+        replyTo: email,
+        senderName: name,
+        formFields: {
+          source: `Chatbot (${sourcePage})`,
+          message,
+        },
+      })
+    } catch (emailErr) {
+      console.error('Chatbot email notification failed (message saved in DB)', emailErr)
+    }
 
     return {
       status: 'success',

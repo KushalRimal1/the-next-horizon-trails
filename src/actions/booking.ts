@@ -124,29 +124,33 @@ export async function submitBookingRequest(
       },
     })
 
-    await sendNotificationEmail(payload, {
-      subject: `New Booking Request ${bookingRef}: ${tripTitle} (${name})`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone / WhatsApp: ${phone || '-'}`,
-        `Country: ${country || '-'}`,
-        '',
-        messageBody,
-      ].join('\n'),
-      replyTo: email,
-      senderName: name,
-      formFields: {
-        bookingRef,
-        trip: tripTitle,
-        tier,
-        startDate: startDate || 'Flexible',
-        pax: String(pax),
-        totalUsd: totalUsd > 0 ? `$${totalUsd}` : 'TBC',
-        depositUsd: totalUsd > 0 ? `$${depositUsd}` : 'TBC',
-        paymentMethod: methodLabel,
-      },
-    })
+    try {
+      await sendNotificationEmail(payload, {
+        subject: `New Booking Request ${bookingRef}: ${tripTitle} (${name})`,
+        text: [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Phone / WhatsApp: ${phone || '-'}`,
+          `Country: ${country || '-'}`,
+          '',
+          messageBody,
+        ].join('\n'),
+        replyTo: email,
+        senderName: name,
+        formFields: {
+          bookingRef,
+          trip: tripTitle,
+          tier,
+          startDate: startDate || 'Flexible',
+          pax: String(pax),
+          totalUsd: totalUsd > 0 ? `$${totalUsd}` : 'TBC',
+          depositUsd: totalUsd > 0 ? `$${depositUsd}` : 'TBC',
+          paymentMethod: methodLabel,
+        },
+      })
+    } catch (emailErr) {
+      console.error('Booking email notification failed (booking saved in DB)', emailErr)
+    }
 
     return {
       status: 'success',
