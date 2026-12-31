@@ -133,11 +133,10 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="hero-inner">
             {home.hero?.eyebrow ? <span className="eyebrow">{home.hero.eyebrow}</span> : null}
-            <h1 id="hero-heading">Your Trusted Nepal Trekking Agency for Himalayan Adventures</h1>
+            <h1 id="hero-heading">Nepal Trekking Agency for Himalayan Adventures</h1>
             <p className="hero-lead">
-              Discover the Himalayas with The Next Horizon Trails, a locally operated trekking and
-              adventure travel company in Nepal. From Everest Base Camp to the Annapurna and
-              Manaslu regions, we create unforgettable journeys led by experienced local guides.
+              Locally operated in Nepal — Everest, Annapurna &amp; Manaslu treks with experienced
+              local guides.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-light" href={home.hero?.primaryHref || '/nepal-treks'}>
