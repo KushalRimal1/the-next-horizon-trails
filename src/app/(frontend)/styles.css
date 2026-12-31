@@ -10963,11 +10963,11 @@ body:has(.tabs--nht) .header {
     bottom: 16px;
   }
   body:has(.sticky-mobile-bar) .msg-widget-root {
-    bottom: 86px;
+    bottom: 70px;
   }
   .msg-widget-tab {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: 50%;
     justify-content: center;
