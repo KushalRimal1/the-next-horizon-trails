@@ -45,6 +45,10 @@ export default buildConfig({
     meta: { titleSuffix: ' · The Next Horizon admin' },
     avatar: 'default', // no third-party Gravatar requests
     components: {
+      graphics: {
+        Logo: '/components/admin/BrandGraphics#BrandLogo',
+        Icon: '/components/admin/BrandGraphics#BrandIcon',
+      },
       beforeDashboard: ['/components/admin/Overview#Overview'],
       beforeLogin: ['/components/admin/SetupNotice#SetupNotice'],
       providers: ['/components/admin/FormatToolbarProvider#FormatToolbarProvider'],
