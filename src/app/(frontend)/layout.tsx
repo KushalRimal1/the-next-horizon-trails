@@ -12,7 +12,6 @@ import { CurrencyProvider } from '@/components/CurrencyContext'
 import { SavedTripsDrawer } from '@/components/SavedTripsDrawer'
 import { SavedTripsProvider } from '@/components/SavedTripsContext'
 import { ScrollProgress } from '@/components/ScrollProgress'
-import { SeasonalAtmosphere } from '@/components/SeasonalAtmosphere'
 import { getHomepage, getSettings, isPreview } from '@/lib/data'
 import { absoluteUrl, siteUrl } from '@/lib/format'
 import './styles.css'
@@ -78,7 +77,6 @@ export default async function FrontendLayout({ children }: { children: React.Rea
             <PageMotion>{children}</PageMotion>
             <Footer settings={settings} />
             <SavedTripsDrawer />
-            <SeasonalAtmosphere />
             <MessageWidget whatsapp={c?.whatsapp} companyName={settings.companyName} />
           </SavedTripsProvider>
         </CurrencyProvider>

@@ -206,23 +206,21 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="home-agency-points">
-              <span className="home-agency-points-kicker">What sets us apart</span>
-              <ul>
-                <li>Locally operated trekking and adventure travel company based in Nepal</li>
-                <li>Experienced trekking guides with deep Himalayan route knowledge</li>
-                <li>Customized trekking packages tailored for international travellers</li>
-                <li>Everest, Annapurna, Langtang, and Manaslu trekking experiences</li>
-                <li>Peak climbing, cultural tours, and helicopter adventures</li>
-                <li>Personalized support from first inquiry to completion of your journey</li>
-              </ul>
+            <div className="home-agency-photo-col">
+              <div className="home-agency-photo">
+                <img
+                  src="/api/media/file/ebc_namche.webp"
+                  alt="Namche Bazaar in the Everest region of Nepal"
+                  loading="lazy"
+                />
+              </div>
               <div className="home-agency-links" aria-label="Popular service links">
-                <Link href="/nepal-treks/everest-base-camp-trek">Everest Base Camp Trek →</Link>
-                <Link href="/nepal-treks/annapurna-circuit-trek">Annapurna Circuit Trek →</Link>
-                <Link href="/nepal-treks/manaslu-circuit-trek">Manaslu Circuit Trek →</Link>
-                <Link href="/journeys/peak-climbing">Nepal Peak Climbing →</Link>
-                <Link href="/tours">Nepal Tour Packages →</Link>
-                <Link href="/travel-guide">Nepal Travel Guides →</Link>
+                <Link href="/nepal-treks/everest-base-camp-trek">Everest Base Camp Trek</Link>
+                <Link href="/nepal-treks/annapurna-circuit-trek">Annapurna Circuit Trek</Link>
+                <Link href="/nepal-treks/manaslu-circuit-trek">Manaslu Circuit Trek</Link>
+                <Link href="/journeys/peak-climbing">Nepal Peak Climbing</Link>
+                <Link href="/tours">Nepal Tour Packages</Link>
+                <Link href="/travel-guide">Nepal Travel Guides</Link>
               </div>
             </div>
           </div>

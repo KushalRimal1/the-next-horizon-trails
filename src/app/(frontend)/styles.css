@@ -13930,83 +13930,46 @@ body:has(.tabs--nht) .header {
   font-size: 12.5px;
   color: #5b6e68;
 }
-.home-agency-points {
-  background: linear-gradient(160deg, #0d2e28 0%, #134039 100%);
-  border: 1px solid #0b241f;
-  border-top: 3px solid #d4a853;
-  border-radius: 6px;
-  padding: 30px 30px 26px;
-  color: #f4f7f6;
-  box-shadow: 0 20px 44px rgba(13, 46, 40, 0.16);
-}
-.home-agency-points-kicker {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #e4bf73;
-  margin-bottom: 16px;
-}
-.home-agency-points ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 22px;
+.home-agency-photo-col {
   display: grid;
-  gap: 0;
+  gap: 18px;
 }
-.home-agency-points li {
-  position: relative;
-  padding: 11px 0 11px 26px;
-  font-size: 14.5px;
-  line-height: 1.48;
-  color: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.home-agency-photo {
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 4 / 3;
+  background: #e9eeec;
 }
-.home-agency-points li:last-child {
-  border-bottom: 0;
-}
-.home-agency-points li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  top: 11px;
-  color: #e4bf73;
-  font-weight: 800;
+.home-agency-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .home-agency-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(212, 168, 83, 0.35);
+  gap: 8px 20px;
+  padding-top: 14px;
+  border-top: 1px solid #d9e2de;
 }
 .home-agency-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  text-decoration: none;
-  padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  font-size: 14px;
+  font-weight: 600;
+  color: #102e28;
+  text-decoration: underline;
+  text-decoration-color: rgba(16, 46, 40, 0.28);
+  text-underline-offset: 3px;
+  padding: 2px 0;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 .home-agency-links a:hover {
-  background: rgba(212, 168, 83, 0.18);
-  border-color: #d4a853;
-  color: #f6e0aa;
-  transform: translateX(2px);
+  color: #134e5e;
+  text-decoration-color: #134e5e;
 }
 @media (max-width: 900px) {
   .home-agency-grid {
     grid-template-columns: 1fr;
-  }
-  .home-agency-points {
-    padding: 24px 20px;
   }
 }
 @media (max-width: 520px) {
