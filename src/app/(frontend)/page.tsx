@@ -189,9 +189,25 @@ export default async function HomePage() {
                 Start planning with our practical{' '}
                 <Link href="/travel-guide">Nepal Travel Guides</Link>.
               </p>
+
+              <div className="home-agency-stats">
+                <div>
+                  <strong>25+ yrs</strong>
+                  <span>Khumbu &amp; trail heritage</span>
+                </div>
+                <div>
+                  <strong>36+</strong>
+                  <span>Treks, climbs &amp; tours</span>
+                </div>
+                <div>
+                  <strong>24/7</strong>
+                  <span>Local Nepal support</span>
+                </div>
+              </div>
             </div>
 
             <div className="home-agency-points">
+              <span className="home-agency-points-kicker">What sets us apart</span>
               <ul>
                 <li>Locally operated trekking and adventure travel company based in Nepal</li>
                 <li>Experienced trekking guides with deep Himalayan route knowledge</li>
