@@ -10957,6 +10957,27 @@ body:has(.tabs--nht) .header {
   background: var(--forest2);
 }
 
+@media (max-width: 900px) {
+  .msg-widget-root {
+    right: 14px;
+    bottom: 16px;
+  }
+  body:has(.sticky-mobile-bar) .msg-widget-root {
+    bottom: 86px;
+  }
+  .msg-widget-tab {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(12, 53, 64, 0.28);
+  }
+  .msg-widget-tab span {
+    display: none;
+  }
+}
+
 .msg-widget-panel {
   width: min(350px, calc(100vw - 28px));
   max-height: min(560px, calc(100vh - 80px));
