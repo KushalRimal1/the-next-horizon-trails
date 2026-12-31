@@ -16,8 +16,23 @@ const nextConfig: NextConfig = {
     cpus: 1,
   },
   distDir: process.env.TNH_PUBLIC_PREVIEW === '1' ? '.next-preview' : '.next',
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app$' }],
+        destination: 'https://www.thenexthorizontrails.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app$' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       ...(process.env.TNH_PUBLIC_PREVIEW === '1'
         ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
         : []),
