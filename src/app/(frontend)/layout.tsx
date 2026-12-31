@@ -99,24 +99,30 @@ gtag('config', 'G-MVZGL339Y9');`}
         <JsonLd
           data={{
             '@context': 'https://schema.org',
-            '@type': 'TravelAgency',
-            name: settings.companyName,
+            '@type': ['TravelAgency', 'Organization'],
+            name: settings.companyName || 'The Next Horizon Trails',
             url: siteUrl(),
             logo:
               typeof settings.logo === 'object' && settings.logo?.url
                 ? absoluteUrl(settings.logo.url)
-                : undefined,
-            ...(c && !c.isPlaceholder
-              ? {
-                  email: c.email,
-                  telephone: c.phone || undefined,
-                  address: c.address
-                    ? { '@type': 'PostalAddress', streetAddress: c.address, addressCountry: 'NP' }
-                    : undefined,
-                }
-              : {}),
+                : absoluteUrl('/logo.png'),
+            email: c?.email || 'info@thenexthorizontrails.com',
+            telephone: c?.phone || '+977 9742557228',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: c?.address || 'Manamaiju, Kathmandu',
+              addressLocality: 'Kathmandu',
+              addressCountry: 'NP',
+            },
             areaServed: { '@type': 'Country', name: 'Nepal' },
-            sameAs: settings.social?.map((x) => x.url),
+            sameAs:
+              settings.social?.length
+                ? settings.social.map((x) => x.url)
+                : [
+                    'https://www.facebook.com/profile.php?id=61598474211256',
+                    'https://www.instagram.com/thenexthorizontrails/',
+                    'https://www.tiktok.com/@thenexthorizontrails',
+                  ],
           }}
         />
       </body>

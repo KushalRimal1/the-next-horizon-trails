@@ -133,7 +133,12 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="hero-inner">
             {home.hero?.eyebrow ? <span className="eyebrow">{home.hero.eyebrow}</span> : null}
-            <h1 id="hero-heading">Your Next Himalayan Adventure</h1>
+            <h1 id="hero-heading">Your Trusted Nepal Trekking Agency for Himalayan Adventures</h1>
+            <p className="hero-lead">
+              Discover the Himalayas with The Next Horizon Trails, a locally operated trekking and
+              adventure travel company in Nepal. From Everest Base Camp to the Annapurna and
+              Manaslu regions, we create unforgettable journeys led by experienced local guides.
+            </p>
             <div className="hero-actions">
               <Link className="btn btn-light" href={home.hero?.primaryHref || '/nepal-treks'}>
                 {home.hero?.primaryLabel || 'Explore Nepal Treks'} <span aria-hidden="true">→</span>
@@ -157,6 +162,57 @@ export default async function HomePage() {
       </div>
 
       <TrustBadges title={settings.trustBadgesTitle} items={settings.trustBadges} />
+
+      <section className="home-agency-band" aria-labelledby="why-nht-heading">
+        <div className="wrap">
+          <div className="home-agency-grid">
+            <div className="home-agency-copy">
+              <span className="section-kicker">Locally operated in Nepal</span>
+              <h2 id="why-nht-heading">
+                Why Choose The Next Horizon Trails as Your Nepal Trekking Agency?
+              </h2>
+              <p>
+                Based in Kathmandu with deep roots in the Khumbu region, The Next Horizon Trails
+                organizes private and small-group journeys led by experienced local guides. Whether
+                you are planning the classic{' '}
+                <Link href="/nepal-treks/everest-base-camp-trek">Everest Base Camp Trek</Link>,
+                crossing high passes on the{' '}
+                <Link href="/nepal-treks/annapurna-circuit-trek">Annapurna Circuit Trek</Link>, or
+                exploring remote valleys on the{' '}
+                <Link href="/nepal-treks/manaslu-circuit-trek">Manaslu Circuit Trek</Link>, every
+                itinerary is thoughtfully paced for safety, comfort, and authentic hospitality.
+              </p>
+              <p>
+                Beyond teahouse trekking, we arrange guided{' '}
+                <Link href="/journeys/peak-climbing">Nepal Peak Climbing</Link> expeditions,
+                flexible <Link href="/tours">Nepal Tour Packages</Link>, and scenic helicopter
+                flights — backed by personal support from your first inquiry until you fly home.
+                Start planning with our practical{' '}
+                <Link href="/travel-guide">Nepal Travel Guides</Link>.
+              </p>
+            </div>
+
+            <div className="home-agency-points">
+              <ul>
+                <li>Locally operated trekking and adventure travel company based in Nepal</li>
+                <li>Experienced trekking guides with deep Himalayan route knowledge</li>
+                <li>Customized trekking packages tailored for international travellers</li>
+                <li>Everest, Annapurna, Langtang, and Manaslu trekking experiences</li>
+                <li>Peak climbing, cultural tours, and helicopter adventures</li>
+                <li>Personalized support from first inquiry to completion of your journey</li>
+              </ul>
+              <div className="home-agency-links" aria-label="Popular service links">
+                <Link href="/nepal-treks/everest-base-camp-trek">Everest Base Camp Trek →</Link>
+                <Link href="/nepal-treks/annapurna-circuit-trek">Annapurna Circuit Trek →</Link>
+                <Link href="/nepal-treks/manaslu-circuit-trek">Manaslu Circuit Trek →</Link>
+                <Link href="/journeys/peak-climbing">Nepal Peak Climbing →</Link>
+                <Link href="/tours">Nepal Tour Packages →</Link>
+                <Link href="/travel-guide">Nepal Travel Guides →</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <HomepageSections settings={home.sectionOrder}>
         <SectionSlot name="categories" key="categories">
