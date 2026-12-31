@@ -103,6 +103,7 @@ export const MAIN_NAV: NavItem[] = [
             { label: 'EBC Trek With Chola Pass - 19 Days', href: '/nepal-treks/ebc-trek-with-chola-pass' },
             { label: 'Gokyo Lake Heli Shuttle Trek - 11 Days', href: '/nepal-treks/gokyo-lake-heli-shuttle-trek' },
             { label: 'Gokyo Lake Renjo La Pass Trek - 16 Days', href: '/nepal-treks/gokyo-lake-renjo-la-pass-trek' },
+            { label: 'Everest Panorama Trek - 9 Days', href: '/nepal-treks/everest-panorama-trek' },
           ],
         },
         {
