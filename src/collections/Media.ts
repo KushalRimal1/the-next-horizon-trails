@@ -8,8 +8,9 @@ export const Media: CollectionConfig = {
   labels: { singular: 'Image', plural: 'Images' },
   admin: {
     group: 'Travel Guide',
-    defaultColumns: ['filename', 'folder', 'alt', 'usageRights', 'updatedAt'],
-    description: 'Upload only photos you own or have written permission to use.',
+    useAsTitle: 'caption',
+    defaultColumns: ['filename', 'caption', 'alt', 'folder', 'updatedAt'],
+    description: 'Upload only photos you own or have written permission to use. Every image is labeled by name so you can pick it easily in any trek, tour, or day.',
     listSearchableFields: ['alt', 'caption', 'filename'],
   },
   access: { read: () => true, create: isLoggedIn, update: isLoggedIn, delete: isLoggedIn },
