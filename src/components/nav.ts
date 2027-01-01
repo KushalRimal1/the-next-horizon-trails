@@ -104,6 +104,7 @@ export const MAIN_NAV: NavItem[] = [
             { label: 'Gokyo Lake Heli Shuttle Trek - 11 Days', href: '/nepal-treks/gokyo-lake-heli-shuttle-trek' },
             { label: 'Gokyo Lake Renjo La Pass Trek - 16 Days', href: '/nepal-treks/gokyo-lake-renjo-la-pass-trek' },
             { label: 'Everest Panorama Trek - 10 Days', href: '/nepal-treks/everest-panorama-trek' },
+            { label: 'Everest Three Passes Trek - 22 Days', href: '/nepal-treks/everest-three-passes-trek' },
           ],
         },
         {
