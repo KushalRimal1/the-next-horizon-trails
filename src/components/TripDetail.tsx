@@ -471,10 +471,12 @@ export async function TripDetail(props: Props) {
               <span className="section-kicker">Along the route</span>
               <h2 id="h-attractions">Major Attractions</h2>
               <div className="attractions-list">
-                {land.majorAttractions.map((attr) => (
+                {land.majorAttractions.map((attr, idx) => (
                   <article key={attr.id ?? attr.title} className="attraction-card">
                     <div className="attraction-head">
-                      <h3>{attr.title}</h3>
+                      <h3>
+                        <span className="attraction-num">{idx + 1}.</span> {attr.title}
+                      </h3>
                       {attr.altitude ? (
                         <span className="attraction-alt">{attr.altitude}</span>
                       ) : null}
