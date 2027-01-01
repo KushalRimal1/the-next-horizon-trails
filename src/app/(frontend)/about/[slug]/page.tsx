@@ -29,18 +29,13 @@ const isFounderRole = (role?: string | null) => {
   return r.includes('founder') && !r.includes('co-founder') && !r.includes('cofounder')
 }
 
-const isCoFounderRole = (role?: string | null) => {
-  const r = (role || '').toLowerCase()
-  return r.includes('co-founder') || r.includes('cofounder')
-}
-
 function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | null {
   if (slug === 'our-team') {
     const fallback = ABOUT_SUBPAGES['our-team']
-    const leadershipFallback = fallback.sections.find((s) => s.heading === 'Founder & Senior Advisor')
-    const coFoundersFallback = fallback.sections.find((s) => s.heading === 'Co-Founders')
-    const guidesFallback = fallback.sections.find((s) => s.heading === 'Our Guides')
-    const plannersFallback = fallback.sections.find((s) => s.heading === 'Kathmandu Trip Planners')
+    const advisorSection = fallback.sections[0]
+    const coFoundersFallback = fallback.sections[1]
+    const guidesFallback = fallback.sections[2]
+    const plannersFallback = fallback.sections[3]
 
     const cmsLeaders = about.coFounders?.length
       ? about.coFounders.map((c) => {
@@ -55,13 +50,11 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
         })
       : []
 
-    const founderCards = cmsLeaders.filter((m) => isFounderRole(m.subtitle))
-    const advisorCards = cmsLeaders.filter((m) => !isFounderRole(m.subtitle) && !isCoFounderRole(m.subtitle))
-    const leadershipCards = cmsLeaders.length
-      ? [...founderCards, ...advisorCards]
-      : (leadershipFallback?.cards ?? [])
+    const founderCards = cmsLeaders.length
+      ? cmsLeaders.filter((m) => isFounderRole(m.subtitle))
+      : (advisorSection?.cards ?? [])
     const coFounderCards = cmsLeaders.length
-      ? cmsLeaders.filter((m) => isCoFounderRole(m.subtitle))
+      ? cmsLeaders.filter((m) => !isFounderRole(m.subtitle))
       : (coFoundersFallback?.cards ?? [])
 
     const cmsGuides = about.guides?.length
@@ -83,10 +76,10 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
     return {
       ...fallback,
       sections: [
-        ...(leadershipCards.length ? [{ heading: 'Founder & Senior Advisor', cards: leadershipCards }] : []),
+        ...(founderCards.length ? [{ heading: 'Founder', cards: founderCards }] : []),
         ...(coFounderCards.length ? [{ heading: 'Co-Founders', cards: coFounderCards }] : []),
-        ...(cmsGuides.length && guidesFallback ? [{ ...guidesFallback, cards: cmsGuides }] : []),
-        ...(plannersFallback ? [{ ...plannersFallback, body: plannersBody }] : []),
+        ...(cmsGuides.length ? [{ ...guidesFallback, cards: cmsGuides }] : []),
+        { ...plannersFallback, body: plannersBody },
       ],
     }
   }
