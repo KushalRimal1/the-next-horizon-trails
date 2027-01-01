@@ -96,6 +96,13 @@
 .tnh-panel--warn {
   border-color: #f59e0b;
   background: #fffbeb;
+  color: #78350f;
+}
+.tnh-panel--warn h2 {
+  color: #78350f;
+}
+.tnh-panel--warn .tnh-panel-head a {
+  color: #92400e;
 }
 .tnh-warn-list {
   list-style: none;
@@ -114,6 +121,10 @@
   background: #fff;
   border: 1px solid #fde68a;
   text-decoration: none;
+  color: #1f2937;
+}
+.tnh-warn-list a strong {
+  color: #111827;
 }
 .tnh-warn-list span {
   font-size: 12px;
