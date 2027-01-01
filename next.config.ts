@@ -54,7 +54,8 @@ const nextConfig: NextConfig = {
     ]
   },
   images: {
-    // Hero photos use quality 85, everything else 75. WebP keeps photos light and encodes fast.
+    // Serve pre-compressed WebP images directly from R2 to avoid Vercel Image Optimization limits.
+    unoptimized: true,
     qualities: [75, 85],
     formats: ['image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
