@@ -25,11 +25,10 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
         heading: 'Founder',
         cards: [
           {
-            slug: 'bhimsen-prasad-rimal',
-            title: 'Bhimsen Prasad Rimal',
+            slug: 'shankar-rimal',
+            title: 'Shankar Rimal',
             subtitle: 'Founder',
-            image: '/team/bhimsen-prasad-rimal.jpg',
-            text: 'With over 25 years of hands-on experience in Nepal’s tourism industry, Bhimsen Prasad Rimal’s journey reflects the true spirit of the Himalayas. Starting from the ground up as a porter and trekking guide, he built deep firsthand knowledge of the mountains, local communities, and what trekkers truly need on the trail. Today, he is the owner of two renowned lodges in Lukla - The Nest at Lukla and Hotel Ganesh Himal Lukla - bringing decades of authentic Khumbu hospitality, operational wisdom, and unwavering commitment to guest care to The Next Horizon.',
+            text: 'Shankar Rimal is the Founder of The Next Horizon Trails. An accomplished entrepreneur based in Japan and a well-known figure in the Non-Resident Nepali (NRN) community, he brings international business perspective and strong community leadership to the company. His connection to Nepal’s mountains began in his early twenties, when he gained firsthand experience in the tourism field while exploring both the Everest and Annapurna regions. Combining that early Himalayan experience with his global business background, he guides The Next Horizon Trails with a focus on authentic hospitality, trust, and meaningful adventures across Nepal.',
           },
         ],
       },
@@ -56,6 +55,18 @@ export const ABOUT_SUBPAGES: Record<string, AboutSubpage> = {
             subtitle: 'Co-Founder & Head of Finance',
             image: '/team/nabaraj-banjara.jpg',
             text: 'Co-Founder bringing strong communication skills and sound financial expertise to The Next Horizon. He focuses on fair, transparent pricing, careful trip budgeting, and clear, responsive communication with guests - making sure every traveller receives honest value with no hidden costs from first inquiry to final departure.',
+          },
+        ],
+      },
+      {
+        heading: 'Senior Advisors',
+        cards: [
+          {
+            slug: 'bhimsen-prasad-rimal',
+            title: 'Bhimsen Prasad Rimal',
+            subtitle: 'Senior Advisor & Hospitality Partner',
+            image: '/team/bhimsen-prasad-rimal.jpg',
+            text: 'With over 25 years of hands-on experience in Nepal’s tourism industry, Bhimsen Prasad Rimal brings deep Himalayan wisdom and authentic Khumbu hospitality as Senior Advisor & Hospitality Partner. Starting from the ground up as a porter and trekking guide, he developed firsthand knowledge of the mountains, local communities, and what trekkers truly need on the trail. Today, he owns two well-known lodges in Lukla - Hotel Ganesh Himal Lukla and The Nest at Lukla - offering valued operational guidance and warm mountain hospitality to travellers across the Everest region.',
           },
         ],
       },
