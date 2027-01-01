@@ -53,7 +53,9 @@ function getCached<T>(key: string): T | undefined {
 }
 
 function setCached<T>(key: string, data: T, ttlMs = 10_000): T {
-  memoryCache.set(key, { data, expires: Date.now() + Math.min(ttlMs, 10_000) })
+  const isBuild = process.env.NEXT_PHASE === 'phase-production-build'
+  const effectiveTtl = isBuild ? ttlMs : Math.min(ttlMs, 10_000)
+  memoryCache.set(key, { data, expires: Date.now() + effectiveTtl })
   return data
 }
 
@@ -156,14 +158,17 @@ export const getPosts = cache(async (limit = 50): Promise<Post[]> => {
     if (cached) return cached
   }
   const payload = await payloadClient()
-  const res = await payload.find({
-    collection: 'posts',
-    where: await publishedOnly(),
-    sort: '-publishedAt',
-    limit,
-    depth: 1,
-    draft,
-  })
+  const where = await publishedOnly()
+  const res = await withRetry(() =>
+    payload.find({
+      collection: 'posts',
+      where,
+      sort: '-publishedAt',
+      limit,
+      depth: 1,
+      draft,
+    }),
+  )
   const docs = res.docs as Post[]
   if (!draft) setCached(cacheKey, docs, 300_000)
   return docs
@@ -177,13 +182,16 @@ export const getPostBySlug = cache(async (slug: string): Promise<Post | null> =>
     if (cached !== undefined) return cached
   }
   const payload = await payloadClient()
-  const res = await payload.find({
-    collection: 'posts',
-    where: await publishedOnly({ slug: { equals: slug } }),
-    limit: 1,
-    depth: 1,
-    draft,
-  })
+  const where = await publishedOnly({ slug: { equals: slug } })
+  const res = await withRetry(() =>
+    payload.find({
+      collection: 'posts',
+      where,
+      limit: 1,
+      depth: 1,
+      draft,
+    }),
+  )
   if (!res.docs[0]) await followRedirect('posts', slug)
   const doc = (res.docs[0] as Post) ?? null
   if (!draft && doc) setCached(cacheKey, doc, 300_000)
@@ -214,11 +222,13 @@ export const getSettings = cache(async (): Promise<SiteSetting> => {
   const cached = getCached<SiteSetting>('site-settings')
   if (cached) return cached
   const payload = await payloadClient()
-  const res = (await payload.findGlobal({
-    slug: 'site-settings',
-    depth: 1,
-    overrideAccess: false,
-  })) as SiteSetting
+  const res = (await withRetry(() =>
+    payload.findGlobal({
+      slug: 'site-settings',
+      depth: 1,
+      overrideAccess: false,
+    }),
+  )) as SiteSetting
   setCached('site-settings', res, 300_000)
   return res
 })
@@ -231,7 +241,9 @@ export const getHomepage = cache(async (): Promise<Homepage> => {
     if (cached) return cached
   }
   const payload = await payloadClient()
-  const res = (await payload.findGlobal({ slug: 'homepage', depth: 2, draft })) as Homepage
+  const res = (await withRetry(() =>
+    payload.findGlobal({ slug: 'homepage', depth: 2, draft }),
+  )) as Homepage
   if (!draft) setCached(cacheKey, res, 300_000)
   return res
 })
@@ -244,7 +256,9 @@ export const getAbout = cache(async (): Promise<AboutPage> => {
     if (cached) return cached
   }
   const payload = await payloadClient()
-  const res = (await payload.findGlobal({ slug: 'about-page', depth: 1, draft })) as AboutPage
+  const res = (await withRetry(() =>
+    payload.findGlobal({ slug: 'about-page', depth: 1, draft }),
+  )) as AboutPage
   if (!draft) setCached(cacheKey, res, 300_000)
   return res
 })
