@@ -458,38 +458,6 @@ export async function TripDetail(props: Props) {
                 <RichText data={land.routeOverview} currentPath={`${base.href}/${trip.slug}`} />
               </div>
             ) : null}
-            <dl className="contact-list">
-              {trip.region ? (
-                <div>
-                  <dt>Region</dt>
-                  <dd>{trip.region}</dd>
-                </div>
-              ) : null}
-              {trip.activityCategory ? (
-                <div>
-                  <dt>Activity</dt>
-                  <dd>{trip.activityCategory}</dd>
-                </div>
-              ) : null}
-              {trip.startingPoint ? (
-                <div>
-                  <dt>Starting point</dt>
-                  <dd>{trip.startingPoint}</dd>
-                </div>
-              ) : null}
-              {trip.endingPoint ? (
-                <div>
-                  <dt>Ending point</dt>
-                  <dd>{trip.endingPoint}</dd>
-                </div>
-              ) : null}
-              {trip.transportation ? (
-                <div>
-                  <dt>Transportation</dt>
-                  <dd>{trip.transportation}</dd>
-                </div>
-              ) : null}
-            </dl>
             {trip.routeMap && typeof trip.routeMap === 'object' ? (
               <figure>
                 <Img media={trip.routeMap} sizes="(max-width: 900px) 100vw, 800px" />
