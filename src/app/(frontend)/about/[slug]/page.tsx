@@ -37,9 +37,8 @@ const isCoFounderRole = (role?: string | null) => {
 function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | null {
   if (slug === 'our-team') {
     const fallback = ABOUT_SUBPAGES['our-team']
-    const founderFallback = fallback.sections.find((s) => s.heading === 'Founder')
+    const leadershipFallback = fallback.sections.find((s) => s.heading === 'Founder & Senior Advisor')
     const coFoundersFallback = fallback.sections.find((s) => s.heading === 'Co-Founders')
-    const advisorsFallback = fallback.sections.find((s) => s.heading === 'Senior Advisors')
     const guidesFallback = fallback.sections.find((s) => s.heading === 'Our Guides')
     const plannersFallback = fallback.sections.find((s) => s.heading === 'Kathmandu Trip Planners')
 
@@ -56,15 +55,14 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
         })
       : []
 
-    const founderCards = cmsLeaders.length
-      ? cmsLeaders.filter((m) => isFounderRole(m.subtitle))
-      : (founderFallback?.cards ?? [])
+    const founderCards = cmsLeaders.filter((m) => isFounderRole(m.subtitle))
+    const advisorCards = cmsLeaders.filter((m) => !isFounderRole(m.subtitle) && !isCoFounderRole(m.subtitle))
+    const leadershipCards = cmsLeaders.length
+      ? [...founderCards, ...advisorCards]
+      : (leadershipFallback?.cards ?? [])
     const coFounderCards = cmsLeaders.length
       ? cmsLeaders.filter((m) => isCoFounderRole(m.subtitle))
       : (coFoundersFallback?.cards ?? [])
-    const advisorCards = cmsLeaders.length
-      ? cmsLeaders.filter((m) => !isFounderRole(m.subtitle) && !isCoFounderRole(m.subtitle))
-      : (advisorsFallback?.cards ?? [])
 
     const cmsGuides = about.guides?.length
       ? about.guides.map((g, i) => {
@@ -85,9 +83,8 @@ function resolveAboutSubpage(slug: string, about: AboutPageDoc): AboutSubpage | 
     return {
       ...fallback,
       sections: [
-        ...(founderCards.length ? [{ heading: 'Founder', cards: founderCards }] : []),
+        ...(leadershipCards.length ? [{ heading: 'Founder & Senior Advisor', cards: leadershipCards }] : []),
         ...(coFounderCards.length ? [{ heading: 'Co-Founders', cards: coFounderCards }] : []),
-        ...(advisorCards.length ? [{ heading: 'Senior Advisors', cards: advisorCards }] : []),
         ...(cmsGuides.length && guidesFallback ? [{ ...guidesFallback, cards: cmsGuides }] : []),
         ...(plannersFallback ? [{ ...plannersFallback, body: plannersBody }] : []),
       ],
