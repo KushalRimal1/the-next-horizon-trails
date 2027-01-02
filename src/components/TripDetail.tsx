@@ -442,7 +442,9 @@ export async function TripDetail(props: Props) {
               <h2 id="h-highlights">Top Highlights on {trip.title}</h2>
               <ul className="highlights-clean">
                 {trip.highlights.map((h) => (
-                  <li key={h.id}>{h.text}</li>
+                  <li key={h.id}>
+                    <FormattedText text={h.text} />
+                  </li>
                 ))}
               </ul>
             </section>
@@ -481,7 +483,9 @@ export async function TripDetail(props: Props) {
                         <span className="attraction-alt">{attr.altitude}</span>
                       ) : null}
                     </div>
-                    <p>{attr.description}</p>
+                    <p>
+                      <FormattedText text={attr.description} />
+                    </p>
                   </article>
                 ))}
               </div>
@@ -603,7 +607,9 @@ export async function TripDetail(props: Props) {
                 <h3>Cost Excludes</h3>
                 <ul className="cost-list cost-list--excludes">
                   {trip.excluded.map((i) => (
-                    <li key={i.id}>{i.text}</li>
+                    <li key={i.id}>
+                      <FormattedText text={i.text} />
+                    </li>
                   ))}
                 </ul>
               </div>
